@@ -7,47 +7,62 @@
 <meta name="description" content="I'm Armin. I'm building lots of projects as my creative space in AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --plum: #2A0E4A;
-    --plum-soft: rgba(42, 14, 74, .72);
-    --pink: #FF3D8B;
-    --tangerine: #FF8A1F;
-    --lemon: #FFE14D;
-    --cyan: #22D3EE;
-    --cream: #FFF4FA;
-    --cream-soft: rgba(255, 244, 250, .74);
+    --night: #0A0F2E;
+    --violet: #6C4DFF;
+    --cyan: #00D9FF;
+    --magenta: #FF2BD6;
+    --lime: #C6FF3D;
+    --ice: #EAF2FF;
+    --ice-soft: rgba(234, 242, 255, .74);
+    --night-soft: rgba(10, 15, 46, .74);
 
     /* The page's colours change as you scroll; these are the live values. */
-    --bg: var(--plum);
-    --fg: var(--cream);
-    --fg-soft: var(--cream-soft);
-    --accent: var(--pink);
+    --bg: var(--night);
+    --fg: var(--ice);
+    --fg-soft: var(--ice-soft);
+    --accent: var(--cyan);
 
-    --display: "Syne", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --display: "Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
     --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { background: var(--plum); }
+  html { background: var(--night); }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--body);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     transition: background-color .6s ease, color .6s ease;
     overflow-x: hidden;
   }
-  body[data-theme="pink"]   { --bg: var(--pink);      --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--lemon); }
-  body[data-theme="lemon"]  { --bg: var(--lemon);     --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--pink); }
-  body[data-theme="tang"]   { --bg: var(--tangerine); --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--cream); }
-  body[data-theme="cyan"]   { --bg: var(--cyan);      --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--pink); }
+  body[data-theme="violet"]  { --bg: var(--violet);  --fg: var(--ice);   --fg-soft: var(--ice-soft);   --accent: var(--lime); }
+  body[data-theme="cyan"]    { --bg: var(--cyan);    --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--magenta); }
+  body[data-theme="magenta"] { --bg: var(--magenta); --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--lime); }
+  body[data-theme="lime"]    { --bg: var(--lime);    --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--violet); }
+
+  /* A faint grid behind the dark opening, for a techy feel */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(234, 242, 255, .06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(234, 242, 255, .06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transition: opacity .6s ease;
+  }
+  body:not([data-theme="night"])::before { opacity: 0; }
 
   a { color: inherit; }
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+  .wrap { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
 
   .top {
     position: fixed;
@@ -59,10 +74,12 @@
   .top .wrap { display: flex; justify-content: space-between; align-items: center; }
   .top a {
     pointer-events: auto;
-    font-weight: 700;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: .9375rem;
     text-decoration: none;
     padding: .375rem .875rem;
-    border-radius: 999px;
+    border-radius: .5rem;
     background: var(--fg);
     color: var(--bg);
     transition: background-color .6s ease, color .6s ease;
@@ -72,7 +89,39 @@
     outline-offset: 3px;
   }
 
-  section { position: relative; }
+  section { position: relative; overflow: hidden; }
+
+  /* Moving shapes: the outer span drifts with scroll, the inner one animates on its own. */
+  .shape { position: absolute; z-index: 0; pointer-events: none; will-change: transform; }
+  .shape i { display: block; width: 100%; height: 100%; }
+  .ring i { border: 3px solid var(--c); border-radius: 50%; border-top-color: transparent; animation: spin 9s linear infinite; }
+  .ring.dashed i { border-style: dashed; border-top-color: var(--c); animation-duration: 22s; }
+  .square i { background: var(--c); border-radius: .75rem; animation: float-spin 7s ease-in-out infinite; }
+  .dot i { background: var(--c); border-radius: 50%; animation: bob 4.5s ease-in-out infinite; }
+  .plus i {
+    background:
+      linear-gradient(var(--c), var(--c)) center / 100% 28% no-repeat,
+      linear-gradient(var(--c), var(--c)) center / 28% 100% no-repeat;
+    animation: spin 12s linear infinite reverse;
+  }
+  .tri i { background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); animation: float-spin 10s ease-in-out infinite reverse; }
+  .orbit i { position: relative; border: 1.5px solid var(--c); border-radius: 50%; animation: spin 6s linear infinite; }
+  .orbit i::after {
+    content: "";
+    position: absolute;
+    top: -7px; left: 50%;
+    width: 14px; height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 16px var(--c);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+  @keyframes float-spin {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-26px) rotate(140deg); }
+  }
 
   /* 1. Hero */
   .hero {
@@ -81,33 +130,43 @@
     align-content: center;
     padding: 6rem 0 4rem;
   }
-  .hi { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; color: var(--accent); }
+  .hi { margin: 0; font-family: var(--mono); font-size: clamp(.9375rem, 1.6vw, 1.125rem); color: var(--accent); }
+  .hi::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
   .name {
-    margin: .25rem 0 0 -.04em;
+    margin: .5rem 0 0 -.04em;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(4.75rem, 21vw, 19rem);
-    line-height: .82;
-    letter-spacing: -.055em;
+    font-size: clamp(3.5rem, 21vw, 15.5rem);
+    line-height: .95;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    background: linear-gradient(100deg, var(--ice) 0%, var(--ice) 35%, var(--cyan) 55%, var(--magenta) 80%, var(--lime) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 7s ease-in-out infinite alternate;
   }
-  .name span { display: inline-block; }
+  @keyframes sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
   .tagline {
-    margin: 1.5rem 0 0;
-    max-width: 30rem;
-    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
-    line-height: 1.35;
+    margin: 1.25rem 0 0;
+    max-width: 28rem;
+    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+    line-height: 1.45;
     color: var(--fg-soft);
   }
   .scroll-hint {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
     display: inline-flex;
     align-items: center;
-    gap: .75rem;
-    font-weight: 700;
+    gap: .625rem;
+    font-family: var(--mono);
+    font-size: .875rem;
     color: var(--fg-soft);
   }
   .scroll-hint i {
-    width: 1.5rem; height: 2.4rem;
+    width: 1.25rem; height: 2rem;
     border: 2px solid currentColor;
     border-radius: 1rem;
     position: relative;
@@ -115,24 +174,17 @@
   .scroll-hint i::after {
     content: "";
     position: absolute;
-    left: 50%; top: .4rem;
-    width: .3rem; height: .5rem;
-    margin-left: -.15rem;
+    left: 50%; top: .35rem;
+    width: .25rem; height: .4rem;
+    margin-left: -.125rem;
     border-radius: 1rem;
     background: currentColor;
     animation: nudge 1.8s ease-in-out infinite;
   }
-  @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(.7rem); opacity: 0; } }
-
-  /* Floating shapes in the hero, drift with scroll */
-  .shape { position: absolute; pointer-events: none; will-change: transform; }
-  .shape.s1 { width: clamp(6rem, 16vw, 13rem); aspect-ratio: 1; border-radius: 50%; background: var(--pink); right: 6%; top: 16%; }
-  .shape.s2 { width: clamp(4rem, 10vw, 8rem); aspect-ratio: 1; border-radius: 1.5rem; background: var(--lemon); right: 24%; top: 58%; rotate: 18deg; }
-  .shape.s3 { width: clamp(3rem, 7vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--cyan); right: 10%; top: 72%; }
-  .shape.s4 { width: clamp(5rem, 12vw, 9rem); height: clamp(2rem, 4vw, 3rem); border-radius: 999px; background: var(--tangerine); right: 30%; top: 20%; rotate: -12deg; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(.6rem); opacity: 0; } }
 
   /* 2. Goal, lights up word by word */
-  .goal { min-height: 190vh; }
+  .goal { min-height: 180vh; overflow: visible; }
   .goal .sticky {
     position: sticky;
     top: 0;
@@ -140,127 +192,125 @@
     display: grid;
     align-content: center;
     padding: 5rem 0;
+    overflow: hidden;
   }
-  .goal-label { margin: 0 0 1.25rem; font-weight: 700; font-size: 1.125rem; color: var(--fg-soft); }
+  .label { margin: 0 0 1rem; font-family: var(--mono); font-size: .9375rem; color: var(--accent); }
   .goal-text {
     margin: 0;
-    max-width: 18ch;
+    max-width: 24ch;
     font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.5rem, 7vw, 6rem);
-    line-height: 1.02;
-    letter-spacing: -.035em;
+    font-weight: 600;
+    font-size: clamp(1.625rem, 3.8vw, 3.125rem);
+    line-height: 1.18;
+    letter-spacing: -.02em;
   }
-  .js .goal-text .w { opacity: .18; transition: opacity .25s linear; }
+  .js .goal-text .w { opacity: .2; transition: opacity .25s linear; }
   .js .goal-text .w.on { opacity: 1; }
 
   /* 3. Sliding band */
-  .band {
-    padding: clamp(4rem, 10vw, 8rem) 0;
-    overflow: hidden;
-  }
+  .band { padding: clamp(3.5rem, 8vw, 6rem) 0; }
   .band-row {
     display: flex;
-    gap: .35em;
+    gap: .4em;
     white-space: nowrap;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(4rem, 15vw, 13rem);
-    line-height: .95;
-    letter-spacing: -.045em;
+    font-size: clamp(2.5rem, 8vw, 6.75rem);
+    line-height: 1.05;
+    letter-spacing: -.035em;
     will-change: transform;
   }
-  .band-row.alt { color: transparent; -webkit-text-stroke: 2px var(--fg); }
-  .band-row b { font-weight: 800; }
-  .band-row .dot { color: var(--accent); -webkit-text-stroke: 0; }
+  .band-row.alt { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+  .band-row .dot-sep { color: var(--accent); -webkit-text-stroke: 0; }
 
   /* 4. So far */
-  .sofar { padding: clamp(5rem, 12vw, 9rem) 0; }
+  .sofar { padding: clamp(4.5rem, 10vw, 7.5rem) 0; }
   .sofar-grid {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 5rem);
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: center;
   }
   .count {
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(10rem, 34vw, 26rem);
-    line-height: .78;
+    font-size: clamp(6.5rem, 20vw, 15rem);
+    line-height: .8;
     letter-spacing: -.06em;
   }
   .sofar h2 {
     margin: 0;
     font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2rem, 4.6vw, 3.5rem);
-    line-height: 1.02;
-    letter-spacing: -.03em;
+    font-weight: 600;
+    font-size: clamp(1.375rem, 2.8vw, 2.125rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
   }
-  .sofar p { margin: 1rem 0 0; max-width: 32rem; color: var(--fg-soft); }
+  .sofar p { margin: .875rem 0 0; max-width: 30rem; color: var(--fg-soft); }
   .project-link {
     display: inline-flex;
     flex-direction: column;
-    margin-top: 1.75rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: 1.25rem;
-    background: var(--plum);
-    color: var(--cream);
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--night);
+    color: var(--ice);
     text-decoration: none;
-    max-width: 26rem;
+    max-width: 24rem;
     transition: transform .2s ease;
   }
   .project-link:hover { transform: rotate(-1.5deg) scale(1.02); }
-  .project-link strong { font-family: var(--display); font-size: 1.375rem; letter-spacing: -.01em; }
-  .project-link span { color: var(--cream-soft); font-size: 1rem; }
+  .project-link strong { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
+  .project-link span { font-family: var(--mono); color: var(--cyan); font-size: .875rem; margin-top: .25rem; }
 
   /* 5. Join */
-  .join { padding: clamp(5rem, 12vw, 9rem) 0 calc(env(safe-area-inset-bottom, 0px) + clamp(5rem, 10vw, 7rem)); }
+  .join { padding: clamp(4.5rem, 10vw, 7.5rem) 0 calc(env(safe-area-inset-bottom, 0px) + clamp(4.5rem, 9vw, 6.5rem)); }
   .join h2 {
     margin: 0;
-    max-width: 14ch;
+    max-width: 16ch;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(3rem, 9vw, 7.5rem);
-    line-height: .95;
-    letter-spacing: -.045em;
+    font-size: clamp(2rem, 5.2vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
   }
-  .join p { margin: 1.25rem 0 0; max-width: 30rem; font-size: 1.25rem; color: var(--fg-soft); }
+  .join p { margin: 1rem 0 0; max-width: 28rem; font-size: 1.125rem; color: var(--fg-soft); }
   .cta {
     display: inline-flex;
     align-items: center;
-    margin-top: 2rem;
-    height: 4rem;
-    padding: 0 2.25rem;
-    border-radius: 999px;
-    background: var(--plum);
-    color: var(--cream);
+    margin-top: 1.75rem;
+    height: 3.5rem;
+    padding: 0 1.75rem;
+    border-radius: .75rem;
+    background: var(--night);
+    color: var(--lime);
     font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.375rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
     text-decoration: none;
     transition: transform .2s ease;
   }
   .cta:hover { transform: scale(1.05) rotate(-2deg); }
 
   /* Things that rise in as they scroll into view */
-  .js .rise { opacity: 0; transform: translateY(2.5rem); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .js .rise { opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
   .js .rise.in { opacity: 1; transform: none; }
   .js .rise.d1 { transition-delay: .1s; }
   .js .rise.d2 { transition-delay: .2s; }
   .js .rise.d3 { transition-delay: .3s; }
-  /* The name drops in letter by letter on load */
-  .js .name span { transform: translateY(105%) rotate(8deg); opacity: 0; transition: transform .8s cubic-bezier(.2, 1.2, .3, 1), opacity .3s ease; }
-  .js .name.in span { transform: none; opacity: 1; }
+  /* The name scans in from left to right on load */
+  .js .name { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1) .15s; }
+  .js .name.in { clip-path: inset(0 -5% 0 0); }
 
   @media (max-width: 40rem) {
-    .sofar-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .shape.s2, .shape.s4 { display: none; }
+    .sofar-grid { grid-template-columns: 1fr; gap: .75rem; }
+    .shape.hide-sm { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    body, .top a { transition: none; }
-    .scroll-hint i::after { animation: none; }
-    .js .rise, .js .name span { opacity: 1; transform: none; transition: none; }
+    body, .top a, body::before { transition: none; }
+    .shape i, .shape i::after, .name, .hi::after, .scroll-hint i::after { animation: none !important; }
+    .js .rise { opacity: 1; transform: none; transition: none; }
+    .js .name { clip-path: none; transition: none; }
     .js .goal-text .w { opacity: 1; }
     .goal { min-height: 0; }
     .goal .sticky { position: static; }
@@ -268,43 +318,50 @@
   }
 </style>
 </head>
-<body data-theme="plum">
+<body data-theme="night">
 <nav class="top" aria-label="Site">
   <div class="wrap">
-    <a href="/">Armin</a>
+    <a href="/">~/armin</a>
     <a href="/join/">Join me</a>
   </div>
 </nav>
 
 <main>
-  <section class="hero" data-theme="plum" aria-labelledby="name">
-    <span class="shape s1" data-speed="-0.35" aria-hidden="true"></span>
-    <span class="shape s4" data-speed="-0.6" aria-hidden="true"></span>
-    <span class="shape s2" data-speed="-0.2" aria-hidden="true"></span>
-    <span class="shape s3" data-speed="-0.5" aria-hidden="true"></span>
+  <section class="hero" data-theme="night" aria-labelledby="name">
+    <span class="shape ring" data-speed="-0.3" style="--c: var(--cyan); width: clamp(7rem, 15vw, 12rem); height: clamp(7rem, 15vw, 12rem); right: 7%; top: 14%;" aria-hidden="true"><i></i></span>
+    <span class="shape square hide-sm" data-speed="-0.55" style="--c: var(--magenta); width: clamp(2.5rem, 5vw, 4rem); height: clamp(2.5rem, 5vw, 4rem); right: 30%; top: 22%;" aria-hidden="true"><i></i></span>
+    <span class="shape orbit" data-speed="-0.2" style="--c: var(--lime); width: clamp(5rem, 11vw, 9rem); height: clamp(5rem, 11vw, 9rem); right: 18%; bottom: 14%;" aria-hidden="true"><i></i></span>
+    <span class="shape plus hide-sm" data-speed="-0.45" style="--c: var(--violet); width: 2.25rem; height: 2.25rem; left: 46%; bottom: 22%;" aria-hidden="true"><i></i></span>
+    <span class="shape dot" data-speed="-0.65" style="--c: var(--cyan); width: 1.25rem; height: 1.25rem; right: 40%; top: 66%;" aria-hidden="true"><i></i></span>
+    <span class="shape tri hide-sm" data-speed="-0.35" style="--c: var(--lime); width: 2.75rem; height: 2.75rem; left: 6%; top: 12%;" aria-hidden="true"><i></i></span>
     <div class="wrap">
-      <p class="hi rise in">Hey, I'm</p>
-      <h1 class="name" id="name" aria-label="Armin"><span>A</span><span>r</span><span>m</span><span>i</span><span>n</span></h1>
+      <p class="hi rise in">hello, world. I'm</p>
+      <h1 class="name" id="name">Armin</h1>
       <p class="tagline rise d2">I'm building my creative space in AI, one project at a time.</p>
-      <div class="scroll-hint rise d3" aria-hidden="true"><i></i>Scroll</div>
+      <div class="scroll-hint rise d3" aria-hidden="true"><i></i>scroll</div>
     </div>
   </section>
 
-  <section class="goal" data-theme="pink" aria-labelledby="goal-label">
+  <section class="goal" data-theme="violet" aria-labelledby="goal-label">
     <div class="sticky">
+      <span class="shape ring dashed" data-speed="0" style="--c: var(--lime); width: clamp(10rem, 26vw, 22rem); height: clamp(10rem, 26vw, 22rem); right: -4%; top: 12%;" aria-hidden="true"><i></i></span>
+      <span class="shape square hide-sm" data-speed="0" style="--c: var(--cyan); width: 3rem; height: 3rem; right: 22%; bottom: 16%;" aria-hidden="true"><i></i></span>
+      <span class="shape dot" data-speed="0" style="--c: var(--magenta); width: 1.5rem; height: 1.5rem; right: 12%; top: 58%;" aria-hidden="true"><i></i></span>
       <div class="wrap">
-        <p class="goal-label" id="goal-label">My goal</p>
+        <p class="label" id="goal-label">// my goal</p>
         <p class="goal-text" id="goalText">Create a lot of projects. Each one is part of my creative space, and a step in my AI career.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" data-theme="lemon" aria-label="Build, learn, ship">
-    <div class="band-row" data-dir="-1" aria-hidden="true"><b>Build</b><span class="dot">.</span><b>Learn</b><span class="dot">.</span><b>Ship</b><span class="dot">.</span><b>Build</b><span class="dot">.</span><b>Learn</b><span class="dot">.</span><b>Ship</b><span class="dot">.</span></div>
-    <div class="band-row alt" data-dir="1" aria-hidden="true"><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span></div>
+  <section class="band" data-theme="cyan" aria-label="Build, learn, ship">
+    <div class="band-row" data-dir="-1" aria-hidden="true"><span>Build</span><span class="dot-sep">.</span><span>Learn</span><span class="dot-sep">.</span><span>Ship</span><span class="dot-sep">.</span><span>Build</span><span class="dot-sep">.</span><span>Learn</span><span class="dot-sep">.</span><span>Ship</span><span class="dot-sep">.</span></div>
+    <div class="band-row alt" data-dir="1" aria-hidden="true"><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span></div>
   </section>
 
-  <section class="sofar" data-theme="tang" aria-labelledby="sofar-title">
+  <section class="sofar" data-theme="magenta" aria-labelledby="sofar-title">
+    <span class="shape plus" data-speed="-0.15" style="--c: var(--night); width: 2.5rem; height: 2.5rem; right: 8%; top: 18%;" aria-hidden="true"><i></i></span>
+    <span class="shape orbit hide-sm" data-speed="-0.1" style="--c: var(--lime); width: 8rem; height: 8rem; right: 14%; bottom: 12%;" aria-hidden="true"><i></i></span>
     <div class="wrap sofar-grid">
       <div class="count rise" aria-hidden="true">1</div>
       <div>
@@ -312,13 +369,16 @@
         <p class="rise d2">My first build is an API that adds you to my list and emails you a thank-you. It's the first piece of the creative space.</p>
         <a class="project-link rise d3" href="/join/">
           <strong>Join me: my first API</strong>
-          <span>Try it out</span>
+          <span>try it out</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="join" data-theme="cyan" aria-labelledby="join-title">
+  <section class="join" data-theme="lime" aria-labelledby="join-title">
+    <span class="shape ring" data-speed="-0.2" style="--c: var(--violet); width: clamp(6rem, 13vw, 10rem); height: clamp(6rem, 13vw, 10rem); right: 8%; top: 16%;" aria-hidden="true"><i></i></span>
+    <span class="shape tri hide-sm" data-speed="-0.3" style="--c: var(--magenta); width: 2.5rem; height: 2.5rem; right: 28%; bottom: 20%;" aria-hidden="true"><i></i></span>
+    <span class="shape dot" data-speed="-0.4" style="--c: var(--night); width: 1rem; height: 1rem; right: 18%; bottom: 30%;" aria-hidden="true"><i></i></span>
     <div class="wrap">
       <h2 id="join-title" class="rise">Follow along as I build.</h2>
       <p class="rise d1">Join my list and you'll hear about each new project when it's ready.</p>
@@ -333,6 +393,20 @@
   var body = document.body;
   var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-theme]'));
 
+  // Keep "Armin" on one line: shrink it if it would spill past the edge.
+  function fitName() {
+    var el = document.getElementById('name');
+    el.style.fontSize = '';
+    var room = el.parentElement.clientWidth;
+    if (el.scrollWidth > room) {
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.floor(size * room / el.scrollWidth * 0.98) + 'px';
+    }
+  }
+  fitName();
+  window.addEventListener('resize', fitName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+
   // Background colour follows whichever section fills the middle of the screen.
   function updateTheme() {
     var mid = window.innerHeight / 2, current = sections[0];
@@ -340,6 +414,10 @@
       var r = s.getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) current = s;
     });
+    // At the very bottom, the last section wins even if it's short.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1];
+    }
     var t = current.getAttribute('data-theme');
     if (body.getAttribute('data-theme') !== t) body.setAttribute('data-theme', t);
   }
@@ -381,17 +459,20 @@
     risers.forEach(function (el) { el.classList.add('in'); });
   }
 
-  var shapes = document.querySelectorAll('.shape');
+  var shapes = Array.prototype.filter.call(document.querySelectorAll('.shape'), function (s) {
+    return parseFloat(s.getAttribute('data-speed')) !== 0;
+  });
   var rows = document.querySelectorAll('.band-row');
   var band = document.querySelector('.band');
 
   function frame() {
-    var y = window.scrollY, vh = window.innerHeight;
+    var vh = window.innerHeight;
     updateTheme();
 
-    // Shapes drift at different speeds.
+    // Shapes drift at different speeds as their section scrolls past.
     shapes.forEach(function (s) {
-      s.style.transform = 'translateY(' + (y * parseFloat(s.getAttribute('data-speed'))) + 'px)';
+      var sec = s.parentElement.getBoundingClientRect();
+      s.style.transform = 'translateY(' + (-sec.top * parseFloat(s.getAttribute('data-speed'))) + 'px)';
     });
 
     // Goal words light up as you scroll through the section.
@@ -419,9 +500,8 @@
   window.addEventListener('resize', onScroll);
   frame();
 
-  // The name drops in letter by letter.
+  // The name scans in.
   var name = document.getElementById('name');
-  Array.prototype.forEach.call(name.children, function (c, i) { c.style.transitionDelay = (0.1 + i * 0.07) + 's'; });
   requestAnimationFrame(function () { requestAnimationFrame(function () { name.classList.add('in'); }); });
 })();
 </script>
