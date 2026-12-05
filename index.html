@@ -3,700 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Join Armin: my first API</title>
+<title>Armin</title>
+<meta name="description" content="Hi, I'm Armin. I'm learning to build for the web, one project at a time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #EEF1F7;
-    --ink: #121A33;
-    --muted: #55607D;
-    --field: #FFFFFF;
-    --field-line: #AEB9D3;
-    --rule: #CCD4E6;
-    --slab: #2440E0;
-    --slab-ink: #F4F6FF;
-    --slab-soft: rgba(244, 246, 255, .74);
-    --slab-rule: rgba(244, 246, 255, .38);
-    --key: #FFD466;
-    --cta: #FFC233;
-    --cta-hover: #FFB300;
-    --cta-ink: #121A33;
-    --ok: #8CF5C9;
-    --ok-ink: #06301F;
-    --bad: #FFD0C7;
-    --bad-ink: #5A1206;
-    --error: #B42318;
-    --focus: #2440E0;
-    --head: #2440E0;
+    --blue: #2440E0;
+    --blue-deep: #1A30B8;
+    --on-blue: #F4F6FF;
+    --on-blue-soft: rgba(244, 246, 255, .78);
+    --sun: #FFC233;
+    --sun-hover: #FFB300;
     --coral: #FF6B5A;
     --mint: #2CCB9B;
     --violet: #A78BFF;
-    --tile-ink: #121A33;
-    --v-first: #FFB5AA;
-    --v-last: #8CF5C9;
-    --v-email: #D9CFFF;
+    --stamp: #8CF5C9;
+    --stamp-ink: #06301F;
+
+    --paper: #EEF1F7;
+    --ink: #121A33;
+    --muted: #55607D;
+    --card: #FFFFFF;
+    --line: #CCD4E6;
+    --field-line: #AEB9D3;
+    --focus: #2440E0;
 
     --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
     --mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0C1124;
+      --paper: #0C1124;
       --ink: #EAEEFB;
       --muted: #9BA7C8;
-      --field: #151C38;
+      --card: #151C38;
+      --line: #262F52;
       --field-line: #3A4570;
-      --rule: #262F52;
-      --slab: #2A45E6;
-      --error: #FF9B8E;
       --focus: #9FB0FF;
-      --head: #9FB0FF;
+      color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0C1124;
+    --paper: #0C1124;
     --ink: #EAEEFB;
     --muted: #9BA7C8;
-    --field: #151C38;
+    --card: #151C38;
+    --line: #262F52;
     --field-line: #3A4570;
-    --rule: #262F52;
-    --slab: #2A45E6;
-    --error: #FF9B8E;
     --focus: #9FB0FF;
-    --head: #9FB0FF;
+    color-scheme: dark;
   }
 
-  *, *::before, *::after { box-sizing: inherit; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
     font-family: var(--display);
     font-size: 1.0625rem;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  [hidden] { display: none !important; }
-  .robot { display: grid; gap: .375rem; min-height: 0; }
-  .robot[hidden] { display: none !important; }
-  .robot .err { margin: 0; font-size: .9375rem; color: var(--error); }
-  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  .page {
+  a { color: inherit; }
+  .wrap {
     max-width: 72rem;
     margin: 0 auto;
-    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem) clamp(2.5rem, 6vw, 4rem);
-  }
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: start;
+    padding-left: clamp(1rem, 5vw, 3rem);
+    padding-right: clamp(1rem, 5vw, 3rem);
   }
 
-  /* Intro */
-  h1 {
-    margin: 0;
-    font-size: clamp(2.5rem, 6.4vw, 4.75rem);
-    font-weight: 700;
-    line-height: .98;
-    letter-spacing: -.035em;
-    text-wrap: balance;
-    color: var(--head);
+  /* Hero: the intro is a live API call */
+  .hero {
+    background: var(--blue);
+    color: var(--on-blue);
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 9vw, 6.5rem));
+    padding-bottom: clamp(3.5rem, 9vw, 6.5rem);
+    overflow: hidden;
   }
-  .intro { margin-top: 1.5rem; max-width: 36rem; }
-  .intro p { margin: 0; color: var(--muted); }
-  .intro p + p { margin-top: 1rem; }
-  .intro .lede { font-size: 1.1875rem; color: var(--ink); }
-
-  .steps {
-    list-style: none;
-    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-    padding: 0;
-    max-width: 36rem;
-    display: grid;
-    gap: .625rem;
+  .call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    min-height: 2.25rem;
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-weight: 500;
   }
-  .step {
-    display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    column-gap: .75rem;
-    align-items: start;
-    padding: 1rem 1.25rem 1.125rem;
-    border-radius: 1rem;
-    color: var(--tile-ink);
-  }
-  .step.coral { background: var(--coral); }
-  .step.mint { background: var(--mint); }
-  .step.violet { background: var(--violet); }
-  .step .num {
-    grid-row: span 2;
-    font-size: 2.75rem;
-    font-weight: 700;
-    line-height: .9;
-    letter-spacing: -.04em;
-  }
-  .step-title { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
-  .step-text { margin: .25rem 0 0; font-size: 1rem; line-height: 1.4; }
-
-  .invite {
-    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-    max-width: 34rem;
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -.015em;
-  }
-
-  /* Form */
-  .join {
-    margin-top: 1.25rem;
-    max-width: 34rem;
-    display: grid;
-    gap: 1.125rem;
-  }
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-  .field { display: grid; gap: .375rem; min-width: 0; }
-  .field.c-first { --c: var(--coral); }
-  .field.c-last { --c: var(--mint); }
-  .field.c-email { --c: var(--violet); }
-  .field label { font-weight: 500; font-size: 1rem; }
-  .field label::before {
-    content: "";
+  .request { white-space: pre; }
+  .request .method { color: var(--sun); }
+  .caret {
     display: inline-block;
-    width: .6875rem;
-    height: .6875rem;
-    margin-right: .5rem;
-    border-radius: .1875rem;
-    background: var(--c);
+    width: .6em;
+    height: 1.15em;
+    margin-left: .1em;
+    vertical-align: -.2em;
+    background: var(--on-blue);
   }
-  .field input {
-    width: 100%;
-    height: 3.25rem;
-    padding: 0 .9375rem 0 1.25rem;
-    font: inherit;
-    color: var(--ink);
-    background: var(--field);
-    box-shadow: inset 5px 0 0 var(--c);
-    border: 1.5px solid var(--field-line);
+  .status {
+    padding: .15rem .65rem;
+    border-radius: .5rem;
+    background: var(--stamp);
+    color: var(--stamp-ink);
+    font-size: .875em;
+  }
+
+  .hello {
+    margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+    font-size: clamp(4.25rem, 15.5vw, 13.5rem);
+    font-weight: 800;
+    font-stretch: 78%;
+    font-variation-settings: "wdth" 78;
+    line-height: .92;
+    letter-spacing: -.045em;
+  }
+  .hello span { display: block; }
+  .intro {
+    margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+    max-width: 38rem;
+    font-size: clamp(1.1875rem, 2.1vw, 1.4375rem);
+    line-height: 1.45;
+    color: var(--on-blue-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 1.75rem;
     border-radius: .75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn-sun { background: var(--sun); color: #121A33; }
+  .btn-sun:hover { background: var(--sun-hover); }
+  .btn-line { color: var(--on-blue); border: 2px solid var(--on-blue-soft); }
+  .btn-line:hover { border-color: var(--on-blue); background: var(--blue-deep); }
+  .btn:focus-visible { outline: 3px solid var(--on-blue); outline-offset: 3px; }
+
+  /* The one orchestrated moment: request types, status stamps, reply lands */
+  .js .hero.waiting .status,
+  .js .hero.waiting .hello span,
+  .js .hero.waiting .intro,
+  .js .hero.waiting .actions { opacity: 0; }
+  .js .hero .status { transition: opacity .2s, transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+  .js .hero.waiting .status { transform: scale(1.6) rotate(-6deg); }
+  .js .hero .hello span,
+  .js .hero .intro,
+  .js .hero .actions { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .js .hero.waiting .hello span { transform: translateY(.35em); }
+  .js .hero .hello span:nth-child(2) { transition-delay: .08s; }
+  .js .hero .intro { transition-delay: .2s; }
+  .js .hero .actions { transition-delay: .3s; }
+  .js .hero.waiting .intro,
+  .js .hero.waiting .actions { transform: translateY(.75rem); }
+
+  /* Projects */
+  .projects { padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem); }
+  .projects h2 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 800;
+    font-stretch: 85%;
+    font-variation-settings: "wdth" 85;
+    line-height: 1;
+    letter-spacing: -.035em;
+  }
+  .projects-lede { margin: .75rem 0 0; max-width: 34rem; color: var(--muted); }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
     transition: border-color .15s;
   }
-  .field input:hover { border-color: var(--muted); }
-  .field input:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-    border-color: var(--focus);
-  }
-  .field input[aria-invalid="true"] { border-color: var(--error); }
-  .field .err {
-    margin: 0;
-    min-height: 0;
-    font-size: .9375rem;
-    color: var(--error);
-  }
+  .project:hover { border-color: var(--blue); }
+  .project:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 
-  .join-btn {
+  .preview {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: .75rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--blue);
+  }
+  .preview .row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .fake-field {
+    height: 2.75rem;
+    border-radius: .625rem;
+    background: #FFFFFF;
+    box-shadow: inset 6px 0 0 var(--c);
+  }
+  .fake-field.first { --c: var(--coral); }
+  .fake-field.last { --c: var(--mint); }
+  .fake-field.email { --c: var(--violet); }
+  .fake-btn {
     justify-self: start;
-    margin-top: .375rem;
-    height: 3.5rem;
-    padding: 0 2rem;
-    font: inherit;
-    font-size: 1.1875rem;
+    margin-top: .25rem;
+    padding: .7rem 1.4rem;
+    border-radius: .625rem;
+    background: var(--sun);
+    color: #121A33;
     font-weight: 700;
-    letter-spacing: -.01em;
-    color: var(--cta-ink);
-    background: var(--cta);
-    border: 0;
-    border-radius: .75rem;
-    cursor: pointer;
-    transition: background-color .15s, transform .1s;
   }
-  .join-btn:hover { background: var(--cta-hover); }
-  .join-btn:active { transform: translateY(1px); }
-  .join-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .join-btn:disabled { cursor: default; opacity: .7; transform: none; }
-  .join-btn:disabled:hover { background: var(--cta); }
-
-  .check-btn {
-    justify-self: start;
-    height: 3rem;
-    padding: 0 1.5rem;
-    font: inherit;
-    font-weight: 500;
-    color: var(--ink);
-    background: transparent;
-    border: 1.5px solid var(--field-line);
-    border-radius: .75rem;
-    cursor: pointer;
-    transition: border-color .15s, background-color .15s;
-  }
-  .check-btn:hover { border-color: var(--muted); }
-  .check-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .check-btn:disabled { cursor: default; opacity: .7; }
-
-  /* Request and response slab */
-  .slab {
-    position: sticky;
-    top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
-    background: var(--slab);
-    color: var(--slab-ink);
-    border-radius: 1.25rem;
-    padding: clamp(1.25rem, 3vw, 2rem);
-  }
-  .slab h2 {
-    margin: 0 0 .75rem;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--slab-soft);
-  }
-  .code-wrap { overflow-x: auto; }
-  .route, .body {
-    margin: 0;
-    font-family: var(--mono);
+  .fake-mail {
+    justify-self: end;
+    margin-top: .5rem;
+    padding: .75rem 1rem;
+    max-width: 15rem;
+    border-radius: .875rem .875rem .25rem .875rem;
+    background: var(--on-blue);
+    color: #121A33;
     font-size: .9375rem;
-    line-height: 1.7;
-    white-space: pre;
+    line-height: 1.35;
+    transform: rotate(-2deg);
   }
-  .route { font-weight: 500; margin-bottom: .25rem; }
-  .body .k { color: var(--key); }
-  .body .p { color: var(--slab-soft); }
-  .body .v-first { color: var(--v-first); }
-  .body .v-last { color: var(--v-last); }
-  .body .v-email { color: var(--v-email); }
-  .body .empty { color: var(--slab-soft); }
+  .fake-mail b { display: block; }
 
-  .divider {
-    border: 0;
-    border-top: 2px dashed var(--slab-rule);
-    margin: clamp(1.25rem, 3vw, 1.75rem) 0;
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 4vw, 3rem);
   }
-
-  .response { min-height: 9.5rem; }
-  .waiting { margin: 0; color: var(--slab-soft); }
-  .status {
-    display: inline-block;
-    margin: 0 0 .875rem;
-    padding: .1875rem .625rem;
-    border-radius: .5rem;
-    font-family: var(--mono);
-    font-size: .875rem;
-    font-weight: 500;
-  }
-  .status.ok { background: var(--ok); color: var(--ok-ink); }
-  .status.bad { background: var(--bad); color: var(--bad-ink); }
-  .reply-title {
+  .project-body h3 {
     margin: 0;
-    font-size: clamp(1.625rem, 3.2vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.08;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.05;
     letter-spacing: -.025em;
-    overflow-wrap: anywhere;
   }
-  .reply-text {
-    margin: .75rem 0 0;
-    color: var(--slab-soft);
-    overflow-wrap: anywhere;
+  .project-body p { margin: 1rem 0 0; color: var(--muted); }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .reply { animation: arrive .34s cubic-bezier(.2, .8, .2, 1); }
-  @keyframes arrive {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: none; }
+  .tools li {
+    padding: .25rem .75rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    font-size: .9375rem;
+    color: var(--muted);
   }
+  .open {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .open span { border-bottom: 2px solid currentColor; }
+  :root[data-theme="dark"] .open { color: #9FB0FF; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .open { color: #9FB0FF; } }
+
+  .next {
+    margin-top: 1rem;
+    padding: clamp(1.5rem, 3vw, 2rem) clamp(1.75rem, 4vw, 3rem);
+    border: 2px dashed var(--field-line);
+    border-radius: 1.5rem;
+  }
+  .next h3 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
+  .next p { margin: .25rem 0 0; color: var(--muted); }
+
+  footer {
+    padding: 1.5rem 0 calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+    border-top: 1.5px solid var(--line);
+    color: var(--muted);
+  }
+  footer a { font-weight: 600; color: var(--ink); }
+  footer a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: .25rem; }
 
   @media (max-width: 52rem) {
-    .split { grid-template-columns: 1fr; }
-    .slab { position: static; }
+    .project { grid-template-columns: 1fr; }
   }
   @media (max-width: 26rem) {
-    .pair { grid-template-columns: 1fr; }
-    .join-btn, .check-btn { justify-self: stretch; }
+    .btn { flex: 1 1 100%; justify-content: center; }
+    .preview .row { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .reply { animation: none; }
-    .field input, .join-btn, .check-btn { transition: none; }
+    .js .hero * { transition: none !important; }
+    .btn, .project { transition: none; }
   }
 </style>
 </head>
 <body>
-<main class="page">
-  <div class="split">
-    <div>
-      <h1>Hi, I'm Armin. This is the first time I've created an API.</h1>
-      <div class="intro">
-        <p class="lede">An API is how one piece of software asks another to do something. You send a request, it does a job, and it sends a response back. This page is my first one, and you can try it right here.</p>
-        <p>Mine does one small job: it takes your name and email, adds you to my list, and emails you a thank-you. Everything you type shows up in the request panel, so you can see exactly what gets sent before you send it.</p>
-      </div>
+<header class="hero waiting" id="hero">
+  <div class="wrap">
+    <div class="call" aria-label="GET /armin, 200 OK">
+      <span class="request" id="request" aria-hidden="true"><span class="method">GET</span> /armin</span>
+      <span class="status" aria-hidden="true">200 OK</span>
+    </div>
+    <h1 class="hello"><span>Hi, I'm</span><span>Armin.</span></h1>
+    <p class="intro">I'm learning to build for the web, one project at a time. My first one is an API that adds you to my list and emails you a thank-you. Give it a try.</p>
+    <div class="actions">
+      <a class="btn btn-sun" href="/join/">Join me</a>
+      <a class="btn btn-line" href="#projects">See my projects</a>
+    </div>
+  </div>
+</header>
 
-      <ol class="steps" aria-label="How it works">
-        <li class="step coral">
-          <span class="num" aria-hidden="true">1</span>
-          <p class="step-title">You fill in the form</p>
-          <p class="step-text">Your first name, last name and email become the request.</p>
-        </li>
-        <li class="step mint">
-          <span class="num" aria-hidden="true">2</span>
-          <p class="step-title">You click Join me</p>
-          <p class="step-text">The request goes to my API, which lets me know and asks Resend to send your email.</p>
-        </li>
-        <li class="step violet">
-          <span class="num" aria-hidden="true">3</span>
-          <p class="step-title">You get a response</p>
-          <p class="step-text">A thank-you shows up here and in your inbox.</p>
-        </li>
-      </ol>
+<main>
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Projects</h2>
+      <p class="projects-lede">Things I've built so far. Each one taught me something new.</p>
 
-      <p class="invite">It's a small start, and I'd like you to be part of it.</p>
+      <a class="project" href="/join/">
+        <div class="preview" aria-hidden="true">
+          <div class="row"><div class="fake-field first"></div><div class="fake-field last"></div></div>
+          <div class="fake-field email"></div>
+          <div class="fake-btn">Join me</div>
+          <div class="fake-mail"><b>Thank you for joining!</b>This email came from the very first API I've built.</div>
+        </div>
+        <div class="project-body">
+          <h3>Join me: my first API</h3>
+          <p>Type your name and email, click Join me, and a thank-you lands in your inbox. Behind the button: my own API, a robot check, and an unsubscribe link that really works.</p>
+          <ul class="tools" aria-label="Built with">
+            <li>Resend</li>
+            <li>reCAPTCHA</li>
+            <li>Vercel</li>
+          </ul>
+          <span class="open"><span>Open the project</span></span>
+        </div>
+      </a>
 
-      <div class="join" role="group" aria-label="Join Armin">
-        <div class="pair">
-          <div class="field c-first">
-            <label for="firstName">First name</label>
-            <input id="firstName" type="text" autocomplete="given-name" maxlength="80" aria-describedby="firstNameErr">
-            <p class="err" id="firstNameErr" aria-live="polite"></p>
-          </div>
-          <div class="field c-last">
-            <label for="lastName">Last name</label>
-            <input id="lastName" type="text" autocomplete="family-name" maxlength="80" aria-describedby="lastNameErr">
-            <p class="err" id="lastNameErr" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="field c-email">
-          <label for="email">Email</label>
-          <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="emailErr">
-          <p class="err" id="emailErr" aria-live="polite"></p>
-        </div>
-        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="robot" id="robot" hidden>
-          <div id="recaptchaBox"></div>
-          <p class="err" id="robotErr" aria-live="polite"></p>
-        </div>
-        <button class="join-btn" id="joinBtn" type="button">Join me</button>
-        <button class="check-btn" id="checkBtn" type="button">Check my subscription</button>
+      <div class="next">
+        <h3>Next project</h3>
+        <p>I'm working on it. Join my list and you'll hear about it first.</p>
       </div>
     </div>
-
-    <aside class="slab" aria-label="Your request and the response">
-      <h2>Your request</h2>
-      <div class="code-wrap">
-        <pre class="route">POST /join</pre>
-        <pre class="body" id="reqBody"></pre>
-      </div>
-      <hr class="divider">
-      <h2>Response</h2>
-      <div class="response" id="response" role="status" aria-live="polite">
-        <p class="waiting">Nothing yet. Click Join me to send your request.</p>
-      </div>
-    </aside>
-  </div>
-
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">Made by Armin. Want updates? <a href="/join/">Join my list</a>.</div>
+</footer>
 
 <script>
 (function () {
-  var first = document.getElementById('firstName');
-  var last = document.getElementById('lastName');
-  var email = document.getElementById('email');
-  var btn = document.getElementById('joinBtn');
-  var reqBody = document.getElementById('reqBody');
-  var response = document.getElementById('response');
-  var fields = [
-    { el: first, err: document.getElementById('firstNameErr'), check: function (v) { return v ? '' : 'Add your first name.'; } },
-    { el: last, err: document.getElementById('lastNameErr'), check: function (v) { return v ? '' : 'Add your last name.'; } },
-    { el: email, err: document.getElementById('emailErr'), check: function (v) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email like name@example.com.';
-      } }
-  ];
+  var hero = document.getElementById('hero');
+  var request = document.getElementById('request');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var saving = false;
-  var robot = document.getElementById('robot');
-  var robotErr = document.getElementById('robotErr');
-  var recaptchaId = null;      // set once the box is on the page
-  var recaptchaWanted = false; // true when the server has a reCAPTCHA key
-  var recaptchaVersion = 'v2';
-  var recaptchaKey = null;
+  function land() { hero.classList.remove('waiting'); }
 
-  // v2: read the tick box. v3: ask Google for a fresh invisible token.
-  async function recaptchaToken() {
-    if (!window.grecaptcha) return '';
-    if (recaptchaVersion === 'v3') {
-      try {
-        await new Promise(function (resolve) { window.grecaptcha.ready(resolve); });
-        return (await window.grecaptcha.execute(recaptchaKey, { action: 'join' })) || '';
-      } catch (e) { return ''; }
-    }
-    if (recaptchaId === null) return '';
-    try { return window.grecaptcha.getResponse(recaptchaId) || ''; } catch (e) { return ''; }
-  }
+  if (calm) { land(); return; }
 
-  function resetRecaptcha() {
-    if (recaptchaVersion === 'v3' || recaptchaId === null || !window.grecaptcha) return;
-    try { window.grecaptcha.reset(recaptchaId); } catch (e) { /* box not ready */ }
-  }
+  document.documentElement.classList.add('js');
 
-  // Ask the API whether reCAPTCHA is switched on, and if so, load Google's box.
-  async function setupRecaptcha() {
-    var key = null;
-    try {
-      var r = await fetch('/api/join', { method: 'GET' });
-      if (r.ok) {
-        var info = await r.json();
-        key = info.recaptchaSiteKey;
-        recaptchaVersion = info.recaptchaVersion === 'v3' ? 'v3' : 'v2';
-      }
-    } catch (e) { return; }
-    if (!key) return;
-    recaptchaWanted = true;
-    recaptchaKey = key;
-    robot.hidden = false;
+  // Type "GET /armin", then stamp the status and let the reply land.
+  var parts = [['method', 'GET'], [null, ' /armin']];
+  request.textContent = '';
+  var caret = document.createElement('span');
+  caret.className = 'caret';
+  request.appendChild(caret);
 
-    if (recaptchaVersion === 'v3') {
-      // Invisible check: Google shows its small badge in the corner of the page.
-      document.getElementById('recaptchaBox').hidden = true;
-      var v3 = document.createElement('script');
-      v3.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(key);
-      v3.async = true;
-      v3.onerror = function () {
-        robotErr.textContent = 'The robot check didn\u2019t load. Turn off any ad blocker for this page and refresh.';
-      };
-      document.head.appendChild(v3);
-      return;
-    }
-
-    window.onRecaptchaReady = function () {
-      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches &&
-        document.documentElement.getAttribute('data-theme') !== 'light';
-      recaptchaId = window.grecaptcha.render('recaptchaBox', {
-        sitekey: key,
-        theme: dark ? 'dark' : 'light',
-        callback: function () { robotErr.textContent = ''; },
-        'expired-callback': function () { robotErr.textContent = 'The check timed out. Tick the box again.'; }
-      });
-    };
-    var tag = document.createElement('script');
-    tag.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit';
-    tag.async = true;
-    tag.defer = true;
-    tag.onerror = function () {
-      robotErr.textContent = 'The \u201cI\u2019m not a robot\u201d box didn\u2019t load. Turn off any ad blocker for this page and refresh.';
-    };
-    document.head.appendChild(tag);
-  }
-
-  function readForm() {
-    return { firstName: first.value.trim(), lastName: last.value.trim(), email: email.value.trim() };
-  }
-
-  function span(cls, text) {
-    var s = document.createElement('span');
-    s.className = cls;
-    s.textContent = text;
-    return s;
-  }
-
-  // The request panel mirrors the form as the visitor types.
-  function renderRequest() {
-    var d = readForm();
-    var rows = [['firstName', d.firstName, 'v-first'], ['lastName', d.lastName, 'v-last'], ['email', d.email, 'v-email']];
-    reqBody.textContent = '';
-    reqBody.appendChild(span('p', '{\n'));
-    rows.forEach(function (row, i) {
-      reqBody.appendChild(document.createTextNode('  '));
-      reqBody.appendChild(span('k', JSON.stringify(row[0])));
-      reqBody.appendChild(span('p', ': '));
-      reqBody.appendChild(span(row[1] ? 's ' + row[2] : 's empty', JSON.stringify(row[1])));
-      reqBody.appendChild(span('p', i < rows.length - 1 ? ',\n' : '\n'));
-    });
-    reqBody.appendChild(span('p', '}'));
-  }
-
-  function showReply(kind, status, title, text, quiet) {
-    response.textContent = '';
-    var wrap = document.createElement('div');
-    wrap.className = 'reply';
-    var st = document.createElement('p');
-    st.className = 'status ' + kind;
-    st.textContent = status;
-    var h = document.createElement('p');
-    h.className = 'reply-title';
-    h.textContent = title;
-    var p = document.createElement('p');
-    p.className = 'reply-text';
-    p.textContent = text;
-    wrap.appendChild(st); wrap.appendChild(h); wrap.appendChild(p);
-    response.appendChild(wrap);
-    if (!quiet && response.scrollIntoView) {
-      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      response.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-    }
-  }
-
-  function showJoined(d, emailSent) {
-    showReply(
-      'ok',
-      '201 Created',
-      'Thank you for joining, ' + d.firstName + '.',
-      emailSent
-        ? 'You\u2019re on Armin\u2019s list, and a thank-you email is on its way to ' + d.email + '.'
-        : 'You\u2019re on Armin\u2019s list. The thank-you email didn\u2019t send this time, but Armin has your details.'
-    );
-    btn.textContent = 'Joined';
-    btn.disabled = true;
-  }
-
-  function showFailure(status, message) {
-    showReply('bad', status, 'You haven\u2019t joined yet.',
-      message || 'Something went wrong. Check your connection and click Join me again.');
-    btn.textContent = 'Join me';
-    btn.disabled = false;
-  }
-
-  function validate() {
-    var d = readForm();
-    var values = [d.firstName, d.lastName, d.email];
-    var firstBad = null;
-    fields.forEach(function (f, i) {
-      var msg = f.check(values[i]);
-      f.err.textContent = msg;
-      if (msg) {
-        f.el.setAttribute('aria-invalid', 'true');
-        if (!firstBad) firstBad = f.el;
-      } else {
-        f.el.removeAttribute('aria-invalid');
-      }
-    });
-    if (firstBad) { firstBad.focus(); return null; }
-    return d;
-  }
-
-  async function join() {
-    if (saving || btn.disabled) return;
-    var d = validate();
-    if (!d) return;
-    saving = true;
-    btn.disabled = true;
-    btn.textContent = 'Joining\u2026';
-    var token = recaptchaWanted ? await recaptchaToken() : '';
-    if (recaptchaWanted && !token) {
-      robotErr.textContent = recaptchaVersion === 'v2'
-        ? 'Tick the \u201cI\u2019m not a robot\u201d box first.'
-        : 'The robot check isn\u2019t ready yet. Wait a moment and click Join me again.';
-      saving = false;
-      btn.disabled = false;
-      btn.textContent = 'Join me';
-      return;
-    }
-    robotErr.textContent = '';
-    try {
-      var res = await fetch('/api/join', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: d.firstName,
-          lastName: d.lastName,
-          email: d.email,
-          website: document.getElementById('website').value,
-          recaptchaToken: token
-        })
-      });
-      var data = {};
-      try { data = await res.json(); } catch (e) { /* no body */ }
-      if (res.ok) {
-        showJoined(d, data.emailSent !== false);
-      } else {
-        showFailure(res.status + ' ' + (res.statusText || 'Error'), data.error);
-        if (data.recaptcha && recaptchaVersion === 'v2') robotErr.textContent = 'Tick the box again.';
-        resetRecaptcha();
-      }
-    } catch (e) {
-      showFailure('Network error', 'Your request didn\u2019t reach the server. Check your connection and click Join me again.');
-    } finally {
-      saving = false;
-    }
-  }
-
-  fields.forEach(function (f) {
-    f.el.addEventListener('input', function () {
-      renderRequest();
-      if (f.el.hasAttribute('aria-invalid')) {
-        f.el.removeAttribute('aria-invalid');
-        f.err.textContent = '';
-      }
-      if (!saving) { btn.disabled = false; btn.textContent = 'Join me'; }
-    });
-    f.el.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); join(); }
-    });
+  var queue = [];
+  parts.forEach(function (p) {
+    var el = p[0] ? document.createElement('span') : document.createTextNode('');
+    if (p[0]) el.className = p[0];
+    request.insertBefore(el, caret);
+    for (var i = 0; i < p[1].length; i++) queue.push([el, p[1][i]]);
   });
-  btn.addEventListener('click', join);
 
-  // "Check my subscription": only the email is needed.
-  var checkBtn = document.getElementById('checkBtn');
-  var emailField = fields[2];
-  var checking = false;
-
-  async function checkSubscription() {
-    if (checking) return;
-    var address = email.value.trim();
-    var problem = emailField.check(address);
-    fields[0].err.textContent = ''; fields[0].el.removeAttribute('aria-invalid');
-    fields[1].err.textContent = ''; fields[1].el.removeAttribute('aria-invalid');
-    emailField.err.textContent = problem;
-    if (problem) {
-      email.setAttribute('aria-invalid', 'true');
-      email.focus();
+  var i = 0;
+  function typeNext() {
+    if (i >= queue.length) {
+      setTimeout(function () { caret.remove(); land(); }, 280);
       return;
     }
-    email.removeAttribute('aria-invalid');
-    checking = true;
-    checkBtn.disabled = true;
-    checkBtn.textContent = 'Checking\u2026';
-    try {
-      var res = await fetch('/api/status', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: address })
-      });
-      var data = {};
-      try { data = await res.json(); } catch (e) { /* no body */ }
-      if (!res.ok) {
-        showReply('bad', res.status + ' ' + (res.statusText || 'Error'), 'Couldn\u2019t check that email.',
-          data.error || 'Try again in a minute.');
-      } else if (data.status === 'subscribed') {
-        showReply('ok', '200 OK', 'You\u2019re subscribed.',
-          address + ' is on Armin\u2019s list. To stop his emails, use the Unsubscribe link at the bottom of any of them.');
-      } else if (data.status === 'unsubscribed') {
-        showReply('bad', '200 OK', 'You\u2019re unsubscribed.',
-          address + ' won\u2019t get emails from Armin. To rejoin, reply to one of his earlier emails and he\u2019ll add you back.');
-      } else {
-        showReply('bad', '404 Not Found', 'You\u2019re not on the list.',
-          address + ' hasn\u2019t joined yet. Add your name above and click Join me.');
-      }
-    } catch (e) {
-      showReply('bad', 'Network error', 'Couldn\u2019t check that email.',
-        'Your request didn\u2019t reach the server. Check your connection and try again.');
-    } finally {
-      checking = false;
-      checkBtn.disabled = false;
-      checkBtn.textContent = 'Check my subscription';
-    }
+    var item = queue[i++];
+    if (item[0].nodeType === 3) item[0].nodeValue += item[1];
+    else item[0].textContent += item[1];
+    setTimeout(typeNext, 55 + Math.random() * 45);
   }
-
-  checkBtn.addEventListener('click', checkSubscription);
-  renderRequest();
-  setupRecaptcha();
-
+  setTimeout(typeNext, 350);
 })();
 </script>
 </body>
