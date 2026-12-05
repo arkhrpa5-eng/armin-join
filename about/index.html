@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Armin</title>
+<meta name="description" content="I'm Armin. I'm building lots of projects as my creative space in AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #2A0E4A;
+    --plum-soft: rgba(42, 14, 74, .72);
+    --pink: #FF3D8B;
+    --tangerine: #FF8A1F;
+    --lemon: #FFE14D;
+    --cyan: #22D3EE;
+    --cream: #FFF4FA;
+    --cream-soft: rgba(255, 244, 250, .74);
+
+    /* The page's colours change as you scroll; these are the live values. */
+    --bg: var(--plum);
+    --fg: var(--cream);
+    --fg-soft: var(--cream-soft);
+    --accent: var(--pink);
+
+    --display: "Syne", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--plum); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .6s ease, color .6s ease;
+    overflow-x: hidden;
+  }
+  body[data-theme="pink"]   { --bg: var(--pink);      --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--lemon); }
+  body[data-theme="lemon"]  { --bg: var(--lemon);     --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--pink); }
+  body[data-theme="tang"]   { --bg: var(--tangerine); --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--cream); }
+  body[data-theme="cyan"]   { --bg: var(--cyan);      --fg: var(--plum); --fg-soft: var(--plum-soft); --accent: var(--pink); }
+
+  a { color: inherit; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+
+  .top {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    padding: calc(env(safe-area-inset-top, 0px) + 1rem) 0 1rem;
+    pointer-events: none;
+  }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .top a {
+    pointer-events: auto;
+    font-weight: 700;
+    text-decoration: none;
+    padding: .375rem .875rem;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    transition: background-color .6s ease, color .6s ease;
+  }
+  .top a:focus-visible, .cta:focus-visible, .project-link:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  section { position: relative; }
+
+  /* 1. Hero */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding: 6rem 0 4rem;
+  }
+  .hi { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; color: var(--accent); }
+  .name {
+    margin: .25rem 0 0 -.04em;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.75rem, 21vw, 19rem);
+    line-height: .82;
+    letter-spacing: -.055em;
+  }
+  .name span { display: inline-block; }
+  .tagline {
+    margin: 1.5rem 0 0;
+    max-width: 30rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    line-height: 1.35;
+    color: var(--fg-soft);
+  }
+  .scroll-hint {
+    margin-top: 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-weight: 700;
+    color: var(--fg-soft);
+  }
+  .scroll-hint i {
+    width: 1.5rem; height: 2.4rem;
+    border: 2px solid currentColor;
+    border-radius: 1rem;
+    position: relative;
+  }
+  .scroll-hint i::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: .4rem;
+    width: .3rem; height: .5rem;
+    margin-left: -.15rem;
+    border-radius: 1rem;
+    background: currentColor;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(.7rem); opacity: 0; } }
+
+  /* Floating shapes in the hero, drift with scroll */
+  .shape { position: absolute; pointer-events: none; will-change: transform; }
+  .shape.s1 { width: clamp(6rem, 16vw, 13rem); aspect-ratio: 1; border-radius: 50%; background: var(--pink); right: 6%; top: 16%; }
+  .shape.s2 { width: clamp(4rem, 10vw, 8rem); aspect-ratio: 1; border-radius: 1.5rem; background: var(--lemon); right: 24%; top: 58%; rotate: 18deg; }
+  .shape.s3 { width: clamp(3rem, 7vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--cyan); right: 10%; top: 72%; }
+  .shape.s4 { width: clamp(5rem, 12vw, 9rem); height: clamp(2rem, 4vw, 3rem); border-radius: 999px; background: var(--tangerine); right: 30%; top: 20%; rotate: -12deg; }
+
+  /* 2. Goal, lights up word by word */
+  .goal { min-height: 190vh; }
+  .goal .sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding: 5rem 0;
+  }
+  .goal-label { margin: 0 0 1.25rem; font-weight: 700; font-size: 1.125rem; color: var(--fg-soft); }
+  .goal-text {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+  }
+  .js .goal-text .w { opacity: .18; transition: opacity .25s linear; }
+  .js .goal-text .w.on { opacity: 1; }
+
+  /* 3. Sliding band */
+  .band {
+    padding: clamp(4rem, 10vw, 8rem) 0;
+    overflow: hidden;
+  }
+  .band-row {
+    display: flex;
+    gap: .35em;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4rem, 15vw, 13rem);
+    line-height: .95;
+    letter-spacing: -.045em;
+    will-change: transform;
+  }
+  .band-row.alt { color: transparent; -webkit-text-stroke: 2px var(--fg); }
+  .band-row b { font-weight: 800; }
+  .band-row .dot { color: var(--accent); -webkit-text-stroke: 0; }
+
+  /* 4. So far */
+  .sofar { padding: clamp(5rem, 12vw, 9rem) 0; }
+  .sofar-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .count {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(10rem, 34vw, 26rem);
+    line-height: .78;
+    letter-spacing: -.06em;
+  }
+  .sofar h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+  }
+  .sofar p { margin: 1rem 0 0; max-width: 32rem; color: var(--fg-soft); }
+  .project-link {
+    display: inline-flex;
+    flex-direction: column;
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+    background: var(--plum);
+    color: var(--cream);
+    text-decoration: none;
+    max-width: 26rem;
+    transition: transform .2s ease;
+  }
+  .project-link:hover { transform: rotate(-1.5deg) scale(1.02); }
+  .project-link strong { font-family: var(--display); font-size: 1.375rem; letter-spacing: -.01em; }
+  .project-link span { color: var(--cream-soft); font-size: 1rem; }
+
+  /* 5. Join */
+  .join { padding: clamp(5rem, 12vw, 9rem) 0 calc(env(safe-area-inset-bottom, 0px) + clamp(5rem, 10vw, 7rem)); }
+  .join h2 {
+    margin: 0;
+    max-width: 14ch;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: .95;
+    letter-spacing: -.045em;
+  }
+  .join p { margin: 1.25rem 0 0; max-width: 30rem; font-size: 1.25rem; color: var(--fg-soft); }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 2rem;
+    height: 4rem;
+    padding: 0 2.25rem;
+    border-radius: 999px;
+    background: var(--plum);
+    color: var(--cream);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.375rem;
+    text-decoration: none;
+    transition: transform .2s ease;
+  }
+  .cta:hover { transform: scale(1.05) rotate(-2deg); }
+
+  /* Things that rise in as they scroll into view */
+  .js .rise { opacity: 0; transform: translateY(2.5rem); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .js .rise.in { opacity: 1; transform: none; }
+  .js .rise.d1 { transition-delay: .1s; }
+  .js .rise.d2 { transition-delay: .2s; }
+  .js .rise.d3 { transition-delay: .3s; }
+  /* The name drops in letter by letter on load */
+  .js .name span { transform: translateY(105%) rotate(8deg); opacity: 0; transition: transform .8s cubic-bezier(.2, 1.2, .3, 1), opacity .3s ease; }
+  .js .name.in span { transform: none; opacity: 1; }
+
+  @media (max-width: 40rem) {
+    .sofar-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .shape.s2, .shape.s4 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body, .top a { transition: none; }
+    .scroll-hint i::after { animation: none; }
+    .js .rise, .js .name span { opacity: 1; transform: none; transition: none; }
+    .js .goal-text .w { opacity: 1; }
+    .goal { min-height: 0; }
+    .goal .sticky { position: static; }
+    .project-link:hover, .cta:hover { transform: none; }
+  }
+</style>
+</head>
+<body data-theme="plum">
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a href="/">Armin</a>
+    <a href="/join/">Join me</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" data-theme="plum" aria-labelledby="name">
+    <span class="shape s1" data-speed="-0.35" aria-hidden="true"></span>
+    <span class="shape s4" data-speed="-0.6" aria-hidden="true"></span>
+    <span class="shape s2" data-speed="-0.2" aria-hidden="true"></span>
+    <span class="shape s3" data-speed="-0.5" aria-hidden="true"></span>
+    <div class="wrap">
+      <p class="hi rise in">Hey, I'm</p>
+      <h1 class="name" id="name" aria-label="Armin"><span>A</span><span>r</span><span>m</span><span>i</span><span>n</span></h1>
+      <p class="tagline rise d2">I'm building my creative space in AI, one project at a time.</p>
+      <div class="scroll-hint rise d3" aria-hidden="true"><i></i>Scroll</div>
+    </div>
+  </section>
+
+  <section class="goal" data-theme="pink" aria-labelledby="goal-label">
+    <div class="sticky">
+      <div class="wrap">
+        <p class="goal-label" id="goal-label">My goal</p>
+        <p class="goal-text" id="goalText">Create a lot of projects. Each one is part of my creative space, and a step in my AI career.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="lemon" aria-label="Build, learn, ship">
+    <div class="band-row" data-dir="-1" aria-hidden="true"><b>Build</b><span class="dot">.</span><b>Learn</b><span class="dot">.</span><b>Ship</b><span class="dot">.</span><b>Build</b><span class="dot">.</span><b>Learn</b><span class="dot">.</span><b>Ship</b><span class="dot">.</span></div>
+    <div class="band-row alt" data-dir="1" aria-hidden="true"><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span><b>Repeat</b><span class="dot">.</span></div>
+  </section>
+
+  <section class="sofar" data-theme="tang" aria-labelledby="sofar-title">
+    <div class="wrap sofar-grid">
+      <div class="count rise" aria-hidden="true">1</div>
+      <div>
+        <h2 id="sofar-title" class="rise d1">Project so far. Plenty more on the way.</h2>
+        <p class="rise d2">My first build is an API that adds you to my list and emails you a thank-you. It's the first piece of the creative space.</p>
+        <a class="project-link rise d3" href="/join/">
+          <strong>Join me: my first API</strong>
+          <span>Try it out</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" data-theme="cyan" aria-labelledby="join-title">
+    <div class="wrap">
+      <h2 id="join-title" class="rise">Follow along as I build.</h2>
+      <p class="rise d1">Join my list and you'll hear about each new project when it's ready.</p>
+      <a class="cta rise d2" href="/join/">Join my list</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-theme]'));
+
+  // Background colour follows whichever section fills the middle of the screen.
+  function updateTheme() {
+    var mid = window.innerHeight / 2, current = sections[0];
+    sections.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) current = s;
+    });
+    var t = current.getAttribute('data-theme');
+    if (body.getAttribute('data-theme') !== t) body.setAttribute('data-theme', t);
+  }
+
+  if (calm) {
+    window.addEventListener('scroll', updateTheme, { passive: true });
+    updateTheme();
+    return;
+  }
+
+  document.documentElement.classList.add('js');
+
+  // Split the goal into words so they can light up one by one.
+  var goal = document.getElementById('goalText');
+  var words = goal.textContent.trim().split(/\s+/);
+  goal.setAttribute('aria-label', goal.textContent.trim());
+  goal.textContent = '';
+  var wordEls = words.map(function (w, i) {
+    var s = document.createElement('span');
+    s.className = 'w';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = w;
+    goal.appendChild(s);
+    if (i < words.length - 1) goal.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  var goalSection = document.querySelector('.goal');
+
+  // Things rise in once as they scroll into view.
+  var risers = document.querySelectorAll('.rise:not(.in)');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    risers.forEach(function (el) { io.observe(el); });
+  } else {
+    risers.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var shapes = document.querySelectorAll('.shape');
+  var rows = document.querySelectorAll('.band-row');
+  var band = document.querySelector('.band');
+
+  function frame() {
+    var y = window.scrollY, vh = window.innerHeight;
+    updateTheme();
+
+    // Shapes drift at different speeds.
+    shapes.forEach(function (s) {
+      s.style.transform = 'translateY(' + (y * parseFloat(s.getAttribute('data-speed'))) + 'px)';
+    });
+
+    // Goal words light up as you scroll through the section.
+    var g = goalSection.getBoundingClientRect();
+    var progress = Math.min(1, Math.max(0, (-g.top + vh * 0.25) / (g.height - vh * 0.6)));
+    var lit = Math.round(progress * wordEls.length);
+    wordEls.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
+
+    // Band rows slide in opposite directions.
+    var b = band.getBoundingClientRect();
+    var shift = (vh - b.top) * 0.35;
+    rows.forEach(function (r) {
+      var dir = parseFloat(r.getAttribute('data-dir'));
+      r.style.transform = 'translateX(' + (dir < 0 ? -shift : shift - r.scrollWidth / 3) + 'px)';
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; frame(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  // The name drops in letter by letter.
+  var name = document.getElementById('name');
+  Array.prototype.forEach.call(name.children, function (c, i) { c.style.transitionDelay = (0.1 + i * 0.07) + 's'; });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { name.classList.add('in'); }); });
+})();
+</script>
+</body>
+</html>
