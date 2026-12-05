@@ -3,535 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About Armin</title>
-<meta name="description" content="I'm Armin. I'm building lots of projects as my creative space in AI.">
+<title>Armin's profile</title>
+<meta name="description" content="Player profile: Armin, building lots of projects as a creative space in AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/neon.css">
 <style>
-  :root {
-    --night: #0A0F2E;
-    --violet: #6C4DFF;
-    --cyan: #00D9FF;
-    --magenta: #FF2BD6;
-    --lime: #C6FF3D;
-    --ice: #EAF2FF;
-    --ice-soft: rgba(234, 242, 255, .74);
-    --night-soft: rgba(10, 15, 46, .74);
-
-    /* The page's colours change as you scroll; these are the live values. */
-    --bg: var(--night);
-    --fg: var(--ice);
-    --fg-soft: var(--ice-soft);
-    --accent: var(--cyan);
-
-    --display: "Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    --body: "Manrope", "Segoe UI", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { background: var(--night); }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .6s ease, color .6s ease;
-    overflow-x: hidden;
-  }
-  body[data-theme="violet"]  { --bg: var(--violet);  --fg: var(--ice);   --fg-soft: var(--ice-soft);   --accent: var(--lime); }
-  body[data-theme="cyan"]    { --bg: var(--cyan);    --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--magenta); }
-  body[data-theme="magenta"] { --bg: var(--magenta); --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--lime); }
-  body[data-theme="lime"]    { --bg: var(--lime);    --fg: var(--night); --fg-soft: var(--night-soft); --accent: var(--violet); }
-
-  /* A faint grid behind the dark opening, for a techy feel */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(234, 242, 255, .06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(234, 242, 255, .06) 1px, transparent 1px);
-    background-size: 48px 48px;
-    transition: opacity .6s ease;
-  }
-  body:not([data-theme="night"])::before { opacity: 0; }
-
-  a { color: inherit; }
-  .wrap { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
-
-  .top {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 10;
-    padding: calc(env(safe-area-inset-top, 0px) + 1rem) 0 1rem;
-    pointer-events: none;
-  }
-  .top .wrap { display: flex; justify-content: space-between; align-items: center; }
-  .top a {
-    pointer-events: auto;
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: .9375rem;
-    text-decoration: none;
-    padding: .375rem .875rem;
-    border-radius: .5rem;
-    background: var(--fg);
-    color: var(--bg);
-    transition: background-color .6s ease, color .6s ease;
-  }
-  .top a:focus-visible, .cta:focus-visible, .project-link:focus-visible {
-    outline: 3px solid var(--fg);
-    outline-offset: 3px;
-  }
-
-  section { position: relative; overflow: hidden; }
-
-  /* Moving shapes: the outer span drifts with scroll, the inner one animates on its own. */
-  .shape { position: absolute; z-index: 0; pointer-events: none; will-change: transform; }
-  .shape i { display: block; width: 100%; height: 100%; }
-  .ring i { border: 3px solid var(--c); border-radius: 50%; border-top-color: transparent; animation: spin 9s linear infinite; }
-  .ring.dashed i { border-style: dashed; border-top-color: var(--c); animation-duration: 22s; }
-  .square i { background: var(--c); border-radius: .75rem; animation: float-spin 7s ease-in-out infinite; }
-  .dot i { background: var(--c); border-radius: 50%; animation: bob 4.5s ease-in-out infinite; }
-  .plus i {
-    background:
-      linear-gradient(var(--c), var(--c)) center / 100% 28% no-repeat,
-      linear-gradient(var(--c), var(--c)) center / 28% 100% no-repeat;
-    animation: spin 12s linear infinite reverse;
-  }
-  .tri i { background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); animation: float-spin 10s ease-in-out infinite reverse; }
-  .orbit i { position: relative; border: 1.5px solid var(--c); border-radius: 50%; animation: spin 6s linear infinite; }
-  .orbit i::after {
-    content: "";
-    position: absolute;
-    top: -7px; left: 50%;
-    width: 14px; height: 14px;
-    margin-left: -7px;
-    border-radius: 50%;
-    background: var(--c);
-    box-shadow: 0 0 16px var(--c);
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
-  @keyframes float-spin {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-26px) rotate(140deg); }
-  }
-
-  /* 1. Hero */
-  .hero {
+  /* Profile hero */
+  .profile-hero {
+    position: relative;
     min-height: 100svh;
     display: grid;
     align-content: center;
-    padding: 6rem 0 4rem;
+    padding: 7rem 0 4rem;
+    overflow: hidden;
   }
-  .hi { margin: 0; font-family: var(--mono); font-size: clamp(.9375rem, 1.6vw, 1.125rem); color: var(--accent); }
-  .hi::after { content: "_"; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
   .name {
-    margin: .5rem 0 0 -.04em;
+    margin: 0;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(3.5rem, 21vw, 15.5rem);
-    line-height: .95;
-    letter-spacing: -.04em;
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: .9;
+    letter-spacing: .02em;
     white-space: nowrap;
-    background: linear-gradient(100deg, var(--ice) 0%, var(--ice) 35%, var(--cyan) 55%, var(--magenta) 80%, var(--lime) 100%);
-    background-size: 220% 100%;
+    background: linear-gradient(95deg, var(--ice) 10%, var(--cyan) 45%, var(--violet) 75%, var(--red) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: sheen 7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 28px rgba(0, 240, 255, .3));
   }
-  @keyframes sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
-  .tagline {
+  .class-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
     margin: 1.25rem 0 0;
-    max-width: 28rem;
-    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
-    line-height: 1.45;
-    color: var(--fg-soft);
-  }
-  .scroll-hint {
-    margin-top: 2.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .625rem;
     font-family: var(--mono);
     font-size: .875rem;
-    color: var(--fg-soft);
+    color: var(--ice-faint);
   }
-  .scroll-hint i {
-    width: 1.25rem; height: 2rem;
-    border: 2px solid currentColor;
-    border-radius: 1rem;
-    position: relative;
-  }
-  .scroll-hint i::after {
-    content: "";
+  .class-line b { color: var(--gold); font-weight: 700; }
+  .intro { margin: 1.5rem 0 0; max-width: 32rem; font-size: clamp(1.125rem, 1.9vw, 1.3125rem); line-height: 1.5; color: var(--ice-soft); }
+
+  /* Emblem: spinning rings around a hex badge */
+  .emblem { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin-left: auto; }
+  .emblem .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0, 240, 255, .5); border-top-color: transparent; border-bottom-color: transparent; }
+  .emblem .ring.r2 { inset: 9%; border-color: rgba(255, 46, 77, .55); border-left-color: transparent; border-right-color: transparent; border-style: dashed; }
+  .emblem .ring.r3 { inset: 18%; border-color: rgba(255, 209, 46, .5); border-top-color: transparent; }
+  .emblem .hex {
     position: absolute;
-    left: 50%; top: .35rem;
-    width: .25rem; height: .4rem;
-    margin-left: -.125rem;
-    border-radius: 1rem;
-    background: currentColor;
-    animation: nudge 1.8s ease-in-out infinite;
-  }
-  @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(.6rem); opacity: 0; } }
-
-  /* 2. Goal, lights up word by word */
-  .goal .sticky {
-    position: relative;
-    min-height: 100svh;
+    inset: 27%;
     display: grid;
-    align-content: center;
-    padding: 5rem 0;
-    overflow: hidden;
-  }
-  .label { margin: 0 0 1rem; font-family: var(--mono); font-size: .9375rem; color: var(--accent); }
-  .goal-text {
-    margin: 0;
-    max-width: 24ch;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.625rem, 3.8vw, 3.125rem);
-    line-height: 1.18;
-    letter-spacing: -.02em;
-  }
-
-  /* 3. Sliding band */
-  .band { padding: clamp(3.5rem, 8vw, 6rem) 0; }
-  .band-row {
-    display: flex;
-    gap: .4em;
-    white-space: nowrap;
+    place-items: center;
+    background: linear-gradient(140deg, var(--violet), var(--cyan));
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(2.5rem, 8vw, 6.75rem);
-    line-height: 1.05;
-    letter-spacing: -.035em;
-    will-change: transform;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--void);
   }
-  .band-row.alt { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
-  .band-row .dot-sep { color: var(--accent); -webkit-text-stroke: 0; }
+  .emblem .lvl {
+    position: absolute;
+    right: 4%;
+    bottom: 10%;
+    padding: .3rem .7rem;
+    background: var(--gold);
+    color: var(--void);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: .8125rem;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .emblem .ring { animation: spin 14s linear infinite; }
+  .emblem .ring.r2 { animation-duration: 22s; animation-direction: reverse; }
+  .emblem .ring.r3 { animation-duration: 9s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* 4. So far */
-  .sofar { padding: clamp(4.5rem, 10vw, 7.5rem) 0; }
-  .sofar-grid {
+  /* Skills unlocked */
+  .skills { position: relative; z-index: 2; padding: clamp(4rem, 9vw, 7rem) 0; }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .skill {
+    --bc: var(--c);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(1.5rem, 5vw, 4rem);
+    gap: 1rem;
     align-items: center;
+    padding: 1.25rem;
   }
-  .count {
+  .skill .icon {
+    width: 3rem; height: 3rem;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--c) 18%, transparent);
+    border: 1.5px solid var(--c);
+    color: var(--c);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: .875rem;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .skill h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.125rem; }
+  .skill p { margin: .125rem 0 0; font-size: .9375rem; color: var(--ice-soft); line-height: 1.4; }
+
+  /* Goal, pinned while its words light up */
+  .goal { position: relative; z-index: 2; }
+  .goal-inner { min-height: 100svh; display: grid; align-content: center; padding: 6rem 0; }
+  .goal-text {
+    margin: 0;
+    max-width: 22ch;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(6.5rem, 20vw, 15rem);
-    line-height: .8;
-    letter-spacing: -.06em;
+    font-size: clamp(2rem, 5.4vw, 4.5rem);
+    line-height: 1.08;
   }
-  .sofar h2 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.375rem, 2.8vw, 2.125rem);
-    line-height: 1.15;
-    letter-spacing: -.02em;
-  }
-  .sofar p { margin: .875rem 0 0; max-width: 30rem; color: var(--fg-soft); }
-  .project-link {
-    display: inline-flex;
-    flex-direction: column;
-    margin-top: 1.5rem;
-    padding: 1rem 1.25rem;
-    border-radius: 1rem;
-    background: var(--night);
-    color: var(--ice);
-    text-decoration: none;
-    max-width: 24rem;
-    transition: transform .2s ease;
-  }
-  .project-link:hover { transform: rotate(-1.5deg) scale(1.02); }
-  .project-link strong { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
-  .project-link span { font-family: var(--mono); color: var(--cyan); font-size: .875rem; margin-top: .25rem; }
+  .goal-text .hl { color: var(--gold); }
 
-  /* 5. Join */
-  .join { padding: clamp(4.5rem, 10vw, 7.5rem) 0 calc(env(safe-area-inset-bottom, 0px) + clamp(4.5rem, 9vw, 6.5rem)); }
-  .join h2 {
-    margin: 0;
-    max-width: 16ch;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2rem, 5.2vw, 4.25rem);
-    line-height: 1.02;
-    letter-spacing: -.035em;
+  /* Mission log */
+  .log { position: relative; z-index: 2; padding: clamp(4rem, 9vw, 7rem) 0; }
+  .timeline { position: relative; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0 0 0 2.75rem; }
+  .timeline ol { margin: 0; padding: 0; list-style: none; }
+  .timeline .track, .timeline .progress { position: absolute; left: .75rem; top: .5rem; bottom: .5rem; width: 2px; }
+  .timeline .track { background: var(--line); }
+  .timeline .progress { background: linear-gradient(var(--cyan), var(--violet), var(--gold)); box-shadow: 0 0 12px var(--cyan); transform-origin: top; }
+  .mission { position: relative; padding: 0 0 2.25rem; }
+  .mission:last-child { padding-bottom: 0; }
+  .mission::before {
+    content: "";
+    position: absolute;
+    left: -2.45rem;
+    top: .35rem;
+    width: 1rem; height: 1rem;
+    background: var(--void);
+    border: 2px solid var(--cyan);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(0, 240, 255, .6);
   }
-  .join p { margin: 1rem 0 0; max-width: 28rem; font-size: 1.125rem; color: var(--fg-soft); }
-  .cta {
-    display: inline-flex;
+  .mission.next::before { border-color: var(--violet); border-style: dashed; box-shadow: none; }
+  .mission .when { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; color: var(--mint); }
+  .mission.next .when { color: var(--violet); }
+  .mission h3 { margin: .25rem 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
+  .mission p { margin: .25rem 0 0; max-width: 36rem; color: var(--ice-soft); }
+
+  /* Final call */
+  .party { position: relative; z-index: 2; padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 11vw, 8rem); }
+  .party-card {
+    --bc: var(--gold);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    margin-top: 1.75rem;
-    height: 3.5rem;
-    padding: 0 1.75rem;
-    border-radius: .75rem;
-    background: var(--night);
-    color: var(--lime);
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.0625rem;
-    text-decoration: none;
-    transition: transform .2s ease;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background:
+      linear-gradient(120deg, rgba(139, 61, 255, .3), rgba(255, 46, 77, .18)),
+      var(--panel);
   }
-  .cta:hover { transform: scale(1.05) rotate(-2deg); }
+  .party-card .h-section { font-size: clamp(2rem, 5vw, 3.75rem); }
 
-  /* Letters of the name, once GSAP splits them */
-  .name .char { display: inline-block; cursor: default; }
-  .split-line { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
-
-  @media (max-width: 40rem) {
-    .sofar-grid { grid-template-columns: 1fr; gap: .75rem; }
-    .shape.hide-sm { display: none; }
+  @media (max-width: 52rem) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .emblem { width: min(70vw, 16rem); margin: 0; order: -1; }
+    .party-card { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    body, .top a, body::before { transition: none; }
-    .shape i, .shape i::after, .name, .hi::after, .scroll-hint i::after { animation: none !important; }
-    .project-link:hover, .cta:hover { transform: none; }
+    .emblem .ring { animation: none; }
   }
 </style>
 </head>
-<body data-theme="night">
-<nav class="top" aria-label="Site">
+<body>
+<header class="hud">
   <div class="wrap">
-    <a href="/">~/armin</a>
-    <a href="/join/">Join me</a>
+    <a class="hud-player" href="/"><span class="hud-badge" aria-hidden="true">A</span>ARMIN</a>
+    <div class="hud-xp" aria-hidden="true"><span class="label">XP</span><span class="bar"><span class="fill"></span></span><span class="pct">0%</span></div>
+    <nav class="hud-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/" aria-current="page">Profile</a>
+      <a href="/join/">Join</a>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main>
-  <section class="hero" data-theme="night" aria-labelledby="name">
-    <span class="shape ring" data-speed="-0.3" style="--c: var(--cyan); width: clamp(7rem, 15vw, 12rem); height: clamp(7rem, 15vw, 12rem); right: 7%; top: 14%;" aria-hidden="true"><i></i></span>
-    <span class="shape square hide-sm" data-speed="-0.55" style="--c: var(--magenta); width: clamp(2.5rem, 5vw, 4rem); height: clamp(2.5rem, 5vw, 4rem); right: 30%; top: 22%;" aria-hidden="true"><i></i></span>
-    <span class="shape orbit" data-speed="-0.2" style="--c: var(--lime); width: clamp(5rem, 11vw, 9rem); height: clamp(5rem, 11vw, 9rem); right: 18%; bottom: 14%;" aria-hidden="true"><i></i></span>
-    <span class="shape plus hide-sm" data-speed="-0.45" style="--c: var(--violet); width: 2.25rem; height: 2.25rem; left: 46%; bottom: 22%;" aria-hidden="true"><i></i></span>
-    <span class="shape dot" data-speed="-0.65" style="--c: var(--cyan); width: 1.25rem; height: 1.25rem; right: 40%; top: 66%;" aria-hidden="true"><i></i></span>
-    <span class="shape tri hide-sm" data-speed="-0.35" style="--c: var(--lime); width: 2.75rem; height: 2.75rem; left: 6%; top: 12%;" aria-hidden="true"><i></i></span>
-    <div class="wrap">
-      <p class="hi">hello, world. I'm</p>
-      <h1 class="name" id="name">Armin</h1>
-      <p class="tagline">I'm building my creative space in AI, one project at a time.</p>
-      <div class="scroll-hint" aria-hidden="true"><i></i>scroll</div>
-    </div>
-  </section>
-
-  <section class="goal" data-theme="violet" aria-labelledby="goal-label">
-    <div class="sticky">
-      <span class="shape ring dashed" data-speed="0" style="--c: var(--lime); width: clamp(10rem, 26vw, 22rem); height: clamp(10rem, 26vw, 22rem); right: -4%; top: 12%;" aria-hidden="true"><i></i></span>
-      <span class="shape square hide-sm" data-speed="0" style="--c: var(--cyan); width: 3rem; height: 3rem; right: 22%; bottom: 16%;" aria-hidden="true"><i></i></span>
-      <span class="shape dot" data-speed="0" style="--c: var(--magenta); width: 1.5rem; height: 1.5rem; right: 12%; top: 58%;" aria-hidden="true"><i></i></span>
-      <div class="wrap">
-        <p class="label" id="goal-label">// my goal</p>
-        <p class="goal-text" id="goalText">Create a lot of projects. Each one is part of my creative space, and a step in my AI career.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" data-theme="cyan" aria-label="Build, learn, ship">
-    <div class="band-row" data-dir="-1" aria-hidden="true"><span>Build</span><span class="dot-sep">.</span><span>Learn</span><span class="dot-sep">.</span><span>Ship</span><span class="dot-sep">.</span><span>Build</span><span class="dot-sep">.</span><span>Learn</span><span class="dot-sep">.</span><span>Ship</span><span class="dot-sep">.</span></div>
-    <div class="band-row alt" data-dir="1" aria-hidden="true"><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span><span>Repeat</span><span class="dot-sep">.</span></div>
-  </section>
-
-  <section class="sofar" data-theme="magenta" aria-labelledby="sofar-title">
-    <span class="shape plus" data-speed="-0.15" style="--c: var(--night); width: 2.5rem; height: 2.5rem; right: 8%; top: 18%;" aria-hidden="true"><i></i></span>
-    <span class="shape orbit hide-sm" data-speed="-0.1" style="--c: var(--lime); width: 8rem; height: 8rem; right: 14%; bottom: 12%;" aria-hidden="true"><i></i></span>
-    <div class="wrap sofar-grid">
-      <div class="count" aria-hidden="true">1</div>
+  <section class="profile-hero" aria-labelledby="name">
+    <canvas class="fx-field" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
       <div>
-        <h2 id="sofar-title">Project so far. Plenty more on the way.</h2>
-        <p>My first build is an API that adds you to my list and emails you a thank-you. It's the first piece of the creative space.</p>
-        <a class="project-link" href="/join/">
-          <strong>Join me: my first API</strong>
-          <span>try it out</span>
-        </a>
+        <p class="hud-label" data-scramble data-now>PLAYER PROFILE</p>
+        <h1 class="name" id="name">ARMIN</h1>
+        <p class="class-line" id="classLine"><span>CLASS <b>AI builder</b></span><span>LEVEL <b>1</b></span><span>STATUS <b>building</b></span></p>
+        <p class="intro" id="intro">Hey, I'm Armin. I'm building my creative space in AI, one project at a time, and this is where I keep track of every quest.</p>
+      </div>
+      <div class="emblem" id="emblem" aria-hidden="true">
+        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="hex">A</span>
+        <span class="lvl">LVL 1</span>
       </div>
     </div>
   </section>
 
-  <section class="join" data-theme="lime" aria-labelledby="join-title">
-    <span class="shape ring" data-speed="-0.2" style="--c: var(--violet); width: clamp(6rem, 13vw, 10rem); height: clamp(6rem, 13vw, 10rem); right: 8%; top: 16%;" aria-hidden="true"><i></i></span>
-    <span class="shape tri hide-sm" data-speed="-0.3" style="--c: var(--magenta); width: 2.5rem; height: 2.5rem; right: 28%; bottom: 20%;" aria-hidden="true"><i></i></span>
-    <span class="shape dot" data-speed="-0.4" style="--c: var(--night); width: 1rem; height: 1rem; right: 18%; bottom: 30%;" aria-hidden="true"><i></i></span>
+  <section class="goal" aria-labelledby="goal-label">
+    <div class="goal-inner">
+      <div class="wrap">
+        <p class="hud-label" id="goal-label" style="color: var(--gold)">MAIN QUEST</p>
+        <p class="goal-text" id="goalText">Create a lot of projects. Each one is part of my creative space, and a step in my <span class="hl">AI career</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" aria-labelledby="skills-title">
     <div class="wrap">
-      <h2 id="join-title">Follow along as I build.</h2>
-      <p>Join my list and you'll hear about each new project when it's ready.</p>
-      <a class="cta" href="/join/">Join my list</a>
+      <p class="hud-label" data-scramble>SKILLS UNLOCKED</p>
+      <h2 class="h-section" id="skills-title" data-split>What I can do so far.</h2>
+      <ul class="skill-grid">
+        <li class="skill panel brackets" style="--c: var(--cyan)" data-reveal><span class="icon" aria-hidden="true">API</span><div><h3>Build an API</h3><p>Code that takes a request and does a job.</p></div></li>
+        <li class="skill panel brackets" style="--c: var(--gold)" data-reveal><span class="icon" aria-hidden="true">@</span><div><h3>Send emails</h3><p>Thank-yous delivered through Resend.</p></div></li>
+        <li class="skill panel brackets" style="--c: var(--red)" data-reveal><span class="icon" aria-hidden="true">BOT</span><div><h3>Block bots</h3><p>A reCAPTCHA check on my form.</p></div></li>
+        <li class="skill panel brackets" style="--c: var(--violet)" data-reveal><span class="icon" aria-hidden="true">GO</span><div><h3>Ship it live</h3><p>Deployed for anyone to use on Vercel.</p></div></li>
+        <li class="skill panel brackets" style="--c: var(--mint)" data-reveal><span class="icon" aria-hidden="true">FX</span><div><h3>Animate the web</h3><p>Scroll effects like these, made with GSAP.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="log" aria-labelledby="log-title">
+    <div class="wrap">
+      <p class="hud-label" data-scramble>MISSION LOG</p>
+      <h2 class="h-section" id="log-title" data-split>How I got here.</h2>
+      <div class="timeline" id="timeline">
+        <span class="track" aria-hidden="true"></span><span class="progress" aria-hidden="true"></span>
+        <ol>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Built my first page</h3><p>An intro and a form that asks for your name and email.</p></li>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Wrote my first API</h3><p>Click Join me and it sends you a thank-you email through Resend.</p></li>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Went live</h3><p>Put it on the internet with GitHub and Vercel.</p></li>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Added a robot check</h3><p>reCAPTCHA keeps bots from flooding my list.</p></li>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Gave people control</h3><p>Subscribe, unsubscribe and check-your-status, all working.</p></li>
+        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Built this site</h3><p>A home for every project, with neon and lots of motion.</p></li>
+        <li class="mission next" data-reveal><span class="when">IN PROGRESS</span><h3>Next: AI projects</h3><p>The main quest continues.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="party" aria-labelledby="party-title">
+    <div class="wrap">
+      <div class="party-card panel brackets" data-reveal>
+        <div>
+          <p class="hud-label" style="color: var(--gold)">MULTIPLAYER</p>
+          <h2 class="h-section" id="party-title">Follow along as I level up.</h2>
+          <p class="lede">Join my list and you'll hear about each new quest when it's done.</p>
+        </div>
+        <a class="btn btn-gold" href="/join/" data-magnetic>Join the party</a>
+      </div>
     </div>
   </section>
 </main>
 
+<footer class="foot">
+  <div class="wrap"><span>ARMIN // creative space in AI</span><span><a href="/">Home</a> &nbsp; <a href="/join/">Join</a></span></div>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="/assets/fx.js"></script>
 <script>
 (function () {
-  // Keep "Armin" on one line: shrink it if it would spill past the edge.
-  function fitName() {
-    var el = document.getElementById('name');
-    el.style.fontSize = '';
-    var room = el.parentElement.clientWidth;
-    if (el.scrollWidth > room) {
-      var size = parseFloat(getComputedStyle(el).fontSize);
-      el.style.fontSize = Math.floor(size * room / el.scrollWidth * 0.98) + 'px';
+  // Keep "ARMIN" on one line.
+  var name = document.getElementById('name');
+  function fit() {
+    name.style.fontSize = '';
+    var room = name.parentElement.clientWidth;
+    if (name.scrollWidth > room) {
+      var size = parseFloat(getComputedStyle(name).fontSize);
+      name.style.fontSize = Math.floor(size * room / name.scrollWidth * 0.98) + 'px';
     }
   }
-  fitName();
-  window.addEventListener('resize', fitName);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  var body = document.body;
-  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-theme]'));
-  function setTheme(t) { if (body.getAttribute('data-theme') !== t) body.setAttribute('data-theme', t); }
+  if (!window.FX || window.FX.calm || !window.gsap) return;
 
-  // Background colour follows whichever section fills the middle of the screen,
-  // measured live so it stays right while GSAP pins sections.
-  var themeQueued = false;
-  function updateTheme() {
-    themeQueued = false;
-    var mid = window.innerHeight / 2, current = sections[0];
-    sections.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) current = s; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
-    setTheme(current.getAttribute('data-theme'));
-  }
-  window.addEventListener('scroll', function () {
-    if (!themeQueued) { themeQueued = true; requestAnimationFrame(updateTheme); }
-  }, { passive: true });
-  window.addEventListener('resize', updateTheme);
-  updateTheme();
+  // Profile loads in: the name glitches on, the emblem spins up.
+  var tl = gsap.timeline({ delay: 0.1 });
+  tl.from(name, { opacity: 0, x: -60, skewX: -20, duration: 0.8, ease: 'power4.out' })
+    .from('#classLine span', { opacity: 0, y: 14, duration: 0.4, stagger: 0.08, ease: 'power3.out' }, '-=0.3')
+    .from('#intro', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, '-=0.2')
+    .from('#emblem .hex', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.7)' }, 0.2)
+    .from('#emblem .ring', { scale: 0.3, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, 0.3)
+    .from('#emblem .lvl', { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 1);
 
-  // Without GSAP (blocked or offline), the page still shows everything.
-  if (!window.gsap || !window.ScrollTrigger) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-  if (window.SplitText) gsap.registerPlugin(SplitText);
-
-  var mm = gsap.matchMedia();
-
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-    var name = document.getElementById('name');
-
-    // 1. "Armin" splits into letters that fly up into place.
-    if (window.SplitText) {
-      var split = SplitText.create(name, { type: 'chars', charsClass: 'char' });
-      var n = split.chars.length;
-      // Give each letter its slice of the neon gradient, so the word still reads as one.
-      name.style.animation = 'none';
-      name.style.background = 'none';
-      name.style.color = 'var(--ice)';
-      split.chars.forEach(function (c, i) {
-        c.style.backgroundImage = 'linear-gradient(100deg, var(--ice) 0%, var(--ice) 30%, var(--cyan) 55%, var(--magenta) 80%, var(--lime) 100%)';
-        c.style.backgroundSize = (n * 100) + '% 100%';
-        c.style.backgroundPosition = (n > 1 ? (i / (n - 1)) * 100 : 0) + '% 0';
-        c.style.webkitBackgroundClip = 'text';
-        c.style.backgroundClip = 'text';
-        c.style.color = 'transparent';
-      });
-      fitName();
-      gsap.from(split.chars, {
-        yPercent: 120, rotate: function (i) { return (i % 2 ? 1 : -1) * 18; }, opacity: 0,
-        duration: 1.1, ease: 'back.out(1.8)', stagger: 0.07, delay: 0.15
-      });
-      // Each letter bounces when you point at it.
-      split.chars.forEach(function (c) {
-        c.addEventListener('pointerenter', function () {
-          gsap.timeline()
-            .to(c, { y: '-0.18em', scaleY: 1.12, duration: 0.18, ease: 'power2.out' })
-            .to(c, { y: 0, scaleY: 1, duration: 0.6, ease: 'bounce.out' });
-        });
-      });
-    }
-    gsap.from('.hero .hi, .hero .tagline, .hero .scroll-hint', {
-      y: 24, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, delay: 0.7
-    });
-
-    // Hero shapes pop in, then follow the mouse at different depths.
-    var heroShapes = gsap.utils.toArray('.hero .shape');
-    gsap.from(heroShapes, { scale: 0, opacity: 0, duration: 0.9, ease: 'back.out(2)', stagger: 0.08, delay: 0.4 });
-    var movers = heroShapes.map(function (s) {
-      var depth = Math.abs(parseFloat(s.getAttribute('data-speed'))) || 0.3;
-      return { x: gsap.quickTo(s, 'x', { duration: 1.2, ease: 'power3.out' }), depth: depth * 90 };
-    });
-    var hero = document.querySelector('.hero');
-    function onMove(e) {
-      var nx = e.clientX / window.innerWidth - 0.5;
-      movers.forEach(function (m) { m.x(nx * m.depth); });
-    }
-    hero.addEventListener('pointermove', onMove);
-
-    // Every shape drifts with the scroll at its own speed.
-    gsap.utils.toArray('.shape').forEach(function (s) {
-      var speed = parseFloat(s.getAttribute('data-speed'));
-      if (!speed) return;
-      gsap.to(s, {
-        y: function () { return speed * window.innerHeight; },
-        ease: 'none',
-        scrollTrigger: { trigger: s.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
-      });
-    });
-
-    // 2. The goal pins in place while its words light up.
-    var goalText = document.getElementById('goalText');
-    var goalParts = window.SplitText ? SplitText.create(goalText, { type: 'words' }).words : [goalText];
-    var goalTl = gsap.timeline({
-      scrollTrigger: { trigger: '.goal', start: 'top top', end: '+=110%', pin: true, scrub: 0.6 }
-    });
-    goalTl
-      .from('.goal .label', { opacity: 0, y: 16, duration: 0.15 })
-      .fromTo(goalParts, { opacity: 0.15 }, { opacity: 1, ease: 'none', stagger: 0.06, duration: 0.3 }, '<')
-      .from('.goal .shape', { scale: 0.4, rotate: -90, ease: 'none', duration: 1 }, 0);
-
-    // 3. The band's rows slide in opposite directions.
-    gsap.utils.toArray('.band-row').forEach(function (row) {
-      var dir = parseFloat(row.getAttribute('data-dir'));
-      gsap.fromTo(row,
-        { x: function () { return dir < 0 ? 0 : -row.scrollWidth / 3; } },
-        { x: function () { return dir < 0 ? -row.scrollWidth / 3 : 0; },
-          ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
-    });
-
-    // 4. The big "1" spins in, and the rest rises up.
-    gsap.from('.count', {
-      scale: 0.2, rotate: -200, opacity: 0, duration: 1.2, ease: 'back.out(1.6)',
-      scrollTrigger: { trigger: '.sofar', start: 'top 70%' }
-    });
-    gsap.from('.sofar h2, .sofar p, .project-link', {
-      y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12,
-      scrollTrigger: { trigger: '.sofar', start: 'top 65%' }
-    });
-
-    // 5. The closing line rises in line by line, then the button pops.
-    var joinTitle = document.getElementById('join-title');
-    if (window.SplitText) {
-      SplitText.create(joinTitle, {
-        type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
-        onSplit: function (self) {
-          return gsap.from(self.lines, {
-            yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.1,
-            scrollTrigger: { trigger: '.join', start: 'top 70%' }
-          });
-        }
-      });
-    }
-    gsap.from('.join p', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.join', start: 'top 60%' } });
-    gsap.from('.cta', { scale: 0.6, opacity: 0, duration: 0.7, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.join', start: 'top 55%' } });
-
-    return function () { hero.removeEventListener('pointermove', onMove); };
+  // The emblem tilts toward your mouse.
+  var emblem = document.getElementById('emblem');
+  gsap.set(emblem, { transformPerspective: 700 });
+  var ex = gsap.quickTo(emblem, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+  var ey = gsap.quickTo(emblem, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+  document.querySelector('.profile-hero').addEventListener('pointermove', function (e) {
+    ex((e.clientX / window.innerWidth - 0.5) * 30);
+    ey(-(e.clientY / window.innerHeight - 0.5) * 30);
   });
 
-  // Fonts change sizes once they load, so measure again.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitName(); ScrollTrigger.refresh(); });
+  // The main quest pins in place while its words light up.
+  var words = window.SplitText ? SplitText.create('#goalText', { type: 'words' }).words : [document.getElementById('goalText')];
+  gsap.timeline({ scrollTrigger: { trigger: '.goal', start: 'top top', end: '+=120%', pin: true, scrub: 0.6 } })
+    .fromTo(words, { opacity: 0.12, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', stagger: 0.08, ease: 'none' });
+
+  // The mission log's line draws itself as you scroll.
+  gsap.fromTo('#timeline .progress', { scaleY: 0 }, {
+    scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 60%', scrub: true }
+  });
+
+  // Skill icons spin in.
+  gsap.from('.skill .icon', {
+    rotate: -180, scale: 0, duration: 0.8, ease: 'back.out(2)', stagger: 0.08,
+    scrollTrigger: { trigger: '.skill-grid', start: 'top 85%' }
+  });
 })();
 </script>
 </body>
