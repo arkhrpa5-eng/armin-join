@@ -4,177 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join Armin: my first API</title>
-<meta name="description" content="Quest 01: join Armin's list with his first API and get a thank-you email.">
+<meta name="description" content="Join Armin's list with his first API and get a thank-you email.">
+<meta name="theme-color" content="#3B2F63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/neon.css">
+<link rel="preload" as="image" href="/assets/img/island.webp" type="image/webp">
+<link rel="stylesheet" href="/assets/island.css">
 <style>
-  [hidden] { display: none !important; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .page { padding: 7.5rem 0 clamp(4rem, 8vw, 6rem); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 
-  .page { position: relative; z-index: 2; padding: 7rem 0 clamp(4rem, 8vw, 6rem); }
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-  }
+  .join-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1; letter-spacing: -.03em; text-shadow: 0 4px 40px rgba(20, 14, 40, .5); }
+  .join-title span { display: block; color: var(--sun); }
+  .intro { margin: 1.1rem 0 0; max-width: 34rem; font-size: 1.125rem; color: var(--cloud); text-shadow: 0 2px 18px rgba(20, 14, 40, .6); }
 
-  h1 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
-    line-height: .98;
-    letter-spacing: -.01em;
-  }
-  h1 .glow-cyan { display: block; }
-  .intro { margin: 1.25rem 0 0; max-width: 34rem; color: var(--ice-soft); font-size: 1.125rem; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .step { padding: .9rem 1rem 1rem; border-radius: 20px; }
+  .step .num { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--c); color: var(--night); font-weight: 700; font-size: .875rem; }
+  .step-title { margin: .6rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.25; }
+  .step-text { margin: .2rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--cloud-soft); }
 
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-  .step {
-    position: relative;
-    padding: .875rem 1rem 1rem;
-    background: rgba(13, 11, 44, .7);
-    border-top: 2px solid var(--c);
-  }
-  .step .num { font-family: var(--mono); font-weight: 700; font-size: .75rem; color: var(--c); letter-spacing: .08em; }
-  .step-title { margin: .25rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.25; }
-  .step-text { margin: .25rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--ice-soft); }
-
-  /* The form */
-  .join {
-    display: grid;
-    gap: 1.125rem;
-    margin-top: 2rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-  }
+  .join { display: grid; gap: 1.1rem; margin-top: 1.25rem; padding: clamp(1.25rem, 3vw, 1.75rem); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .field { display: grid; gap: .375rem; min-width: 0; }
-  .field.c-first { --c: var(--red); }
-  .field.c-last { --c: var(--cyan); }
-  .field.c-email { --c: var(--violet); }
-  .field label { font-family: var(--mono); font-weight: 700; font-size: .8125rem; letter-spacing: .06em; color: var(--ice-soft); }
-  .field label::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .field { display: grid; gap: .4rem; min-width: 0; }
+  .field label { font-weight: 600; font-size: .9375rem; color: var(--cloud); }
   .field input {
-    width: 100%;
-    height: 3.25rem;
-    padding: 0 1rem 0 1.25rem;
-    font: inherit;
-    color: var(--ice);
-    background: rgba(6, 5, 26, .85);
-    border: 1px solid rgba(232, 241, 255, .2);
-    box-shadow: inset 4px 0 0 var(--c);
-    border-radius: 0;
-    transition: border-color .15s, box-shadow .15s;
+    width: 100%; height: 3.25rem; padding: 0 1.1rem;
+    font: inherit; color: var(--cloud);
+    background: rgba(255, 246, 240, .1);
+    border: 1px solid var(--glass-line);
+    border-radius: 16px;
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
   }
-  .field input:hover { border-color: rgba(232, 241, 255, .4); }
-  .field input:focus { outline: none; border-color: var(--c); box-shadow: inset 4px 0 0 var(--c), 0 0 0 1px var(--c), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
-  .field input[aria-invalid="true"] { border-color: var(--red); }
-  .err { margin: 0; font-size: .875rem; color: #FF8A9B; }
-  .robot { display: grid; gap: .375rem; }
-
+  .field input::placeholder { color: var(--cloud-faint); }
+  .field input:hover { border-color: rgba(255, 246, 240, .4); }
+  .field input:focus { outline: none; background: rgba(255, 246, 240, .16); border-color: var(--sun); box-shadow: 0 0 0 4px rgba(255, 194, 122, .25); }
+  .field input[aria-invalid="true"] { border-color: #FFB4A8; box-shadow: 0 0 0 4px rgba(255, 140, 120, .2); }
+  .err { margin: 0; font-size: .875rem; font-weight: 500; color: #FFC9BF; }
+  .err:empty { display: none; }
+  .robot { display: grid; gap: .4rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
-  .join-btn { --b: var(--gold); }
-  .check-btn { }
 
-  /* Request / response terminal */
-  .slab {
-    --bc: var(--cyan);
-    position: sticky;
-    top: 5.5rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    background: rgba(8, 7, 30, .9);
-  }
+  /* Request / response */
+  .slab { position: sticky; top: 6rem; padding: clamp(1.25rem, 3vw, 1.75rem); background: rgba(20, 17, 44, .55); }
   .slab-bar { display: flex; gap: .4rem; margin-bottom: 1rem; }
-  .slab-bar i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
-  .slab h2 { margin: 0 0 .625rem; font-family: var(--mono); font-weight: 700; font-size: .8125rem; letter-spacing: .08em; color: var(--cyan); }
-  .code-wrap { overflow-x: auto; }
-  .route, .body { margin: 0; font-family: var(--mono); font-size: .9375rem; line-height: 1.7; white-space: pre; color: var(--ice-soft); }
-  .route { color: var(--gold); font-weight: 700; margin-bottom: .25rem; }
-  .body .k { color: var(--cyan); }
-  .body .p { color: var(--ice-faint); }
-  .body .v-first { color: #FF8A9B; }
-  .body .v-last { color: #7FF7FF; }
-  .body .v-email { color: #C3A2FF; }
-  .body .empty { color: var(--ice-faint); }
-  .divider { border: 0; border-top: 1px dashed var(--line); margin: 1.5rem 0; }
+  .slab-bar i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+  .slab h2 { margin: 0 0 .6rem; font-weight: 600; font-size: .9375rem; color: var(--lagoon); }
+  .code-wrap { overflow-x: auto; padding: .9rem 1rem; border-radius: 16px; background: rgba(10, 8, 28, .45); }
+  .route, .body { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9rem; line-height: 1.7; white-space: pre; color: var(--cloud-soft); }
+  .route { color: var(--sun); font-weight: 700; margin-bottom: .25rem; }
+  .body .k { color: var(--lagoon); }
+  .body .p { color: var(--cloud-faint); }
+  .body .v-first { color: #FFB8A8; }
+  .body .v-last { color: #A8F0E6; }
+  .body .v-email { color: #D9C9FF; }
+  .body .empty { color: var(--cloud-faint); }
+  .divider { border: 0; border-top: 1px solid var(--glass-line); margin: 1.4rem 0; }
   .response { min-height: 9rem; }
-  .waiting { margin: 0; color: var(--ice-faint); font-family: var(--mono); font-size: .9375rem; }
-  .waiting::after { content: "_"; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .status {
-    display: inline-block;
-    margin: 0 0 .875rem;
-    padding: .2rem .6rem;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: .8125rem;
-  }
-  .status.ok { background: rgba(61, 255, 168, .15); color: var(--mint); border: 1px solid rgba(61, 255, 168, .55); }
-  .status.bad { background: rgba(255, 46, 77, .15); color: #FF8A9B; border: 1px solid rgba(255, 46, 77, .55); }
-  .reply-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.1; overflow-wrap: anywhere; }
-  .reply-text { margin: .625rem 0 0; color: var(--ice-soft); overflow-wrap: anywhere; }
-  .reply { animation: arrive .4s cubic-bezier(.2, .8, .2, 1); }
-  @keyframes arrive { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .waiting { margin: 0; color: var(--cloud-faint); }
+  .status { display: inline-block; margin: 0 0 .8rem; padding: .25rem .75rem; border-radius: 999px; font-weight: 600; font-size: .875rem; }
+  .status.ok { background: rgba(123, 211, 137, .2); color: #C4F5CC; border: 1px solid rgba(123, 211, 137, .6); }
+  .status.bad { background: rgba(255, 140, 120, .18); color: #FFC9BF; border: 1px solid rgba(255, 140, 120, .55); }
+  .reply-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .reply-text { margin: .6rem 0 0; color: var(--cloud-soft); overflow-wrap: anywhere; }
+  .reply { animation: arrive .6s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
-  @media (max-width: 56rem) {
-    .split { grid-template-columns: 1fr; }
-    .slab { position: static; }
-  }
+  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } .slab { position: static; } }
   @media (max-width: 34rem) {
     .steps { grid-template-columns: 1fr; }
     .pair { grid-template-columns: 1fr; }
     .buttons .btn { flex: 1 1 100%; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .reply, .waiting::after { animation: none; }
-    .field input { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .reply { animation: none; } .field input { transition: none; } }
 </style>
 </head>
 <body>
-<header class="hud">
-  <div class="wrap">
-    <a class="hud-player" href="/"><span class="hud-badge" aria-hidden="true">A</span>ARMIN</a>
-    <div class="hud-xp" aria-hidden="true"><span class="label">XP</span><span class="bar"><span class="fill"></span></span><span class="pct">0%</span></div>
-    <nav class="hud-nav" aria-label="Site">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Armin</span></a>
+    <nav class="nav" aria-label="Site">
       <a href="/">Home</a>
-      <a href="/about/">Profile</a>
+      <a href="/about/">About</a>
       <a href="/join/" aria-current="page">Join</a>
     </nav>
   </div>
 </header>
 
-<canvas class="fx-field" style="position: fixed; inset: 0; z-index: 0;" aria-hidden="true"></canvas>
-
 <main class="page">
   <div class="wrap split">
     <div>
-      <p class="hud-label" data-scramble data-now>QUEST 01 // MY FIRST API</p>
-      <h1 id="joinTitle">Join the party.<span class="glow-cyan">Get a thank‑you.</span></h1>
-      <p class="intro" id="joinIntro">An API is how one program asks another to do a job. This is my first one: type your name and email, click Join me, and it adds you to my list and emails you a thank-you. Watch the terminal to see exactly what gets sent.</p>
+      <p class="label">Project 01: my first API</p>
+      <h1 class="join-title" id="joinTitle">Join my list.<span>Get a thank-you.</span></h1>
+      <p class="intro" id="joinIntro">An API is how one program asks another to do a job. This is my first one: type your name and email, click Join me, and it adds you to my list and emails you a thank-you. The panel shows exactly what gets sent.</p>
 
       <ol class="steps" id="steps" aria-label="How it works">
-        <li class="step" style="--c: var(--red)"><span class="num">STEP 1</span><p class="step-title">Fill in the form</p><p class="step-text">Your details become the request.</p></li>
-        <li class="step" style="--c: var(--cyan)"><span class="num">STEP 2</span><p class="step-title">Click Join me</p><p class="step-text">My API asks Resend to send your email.</p></li>
-        <li class="step" style="--c: var(--gold)"><span class="num">STEP 3</span><p class="step-title">Get a response</p><p class="step-text">A thank-you here and in your inbox.</p></li>
+        <li class="step glass" style="--c: var(--sun)"><span class="num">1</span><p class="step-title">Fill in the form</p><p class="step-text">Your details become the request.</p></li>
+        <li class="step glass" style="--c: var(--peach)"><span class="num">2</span><p class="step-title">Click Join me</p><p class="step-text">My API asks Resend to send your email.</p></li>
+        <li class="step glass" style="--c: var(--lagoon)"><span class="num">3</span><p class="step-title">Get a response</p><p class="step-text">A thank-you here and in your inbox.</p></li>
       </ol>
 
-      <div class="join panel brackets" id="joinPanel" role="group" aria-label="Join Armin">
+      <div class="join glass" id="joinPanel" role="group" aria-label="Join Armin">
         <div class="pair">
-          <div class="field c-first">
+          <div class="field">
             <label for="firstName">First name</label>
             <input id="firstName" type="text" autocomplete="given-name" maxlength="80" aria-describedby="firstNameErr">
             <p class="err" id="firstNameErr" aria-live="polite"></p>
           </div>
-          <div class="field c-last">
+          <div class="field">
             <label for="lastName">Last name</label>
             <input id="lastName" type="text" autocomplete="family-name" maxlength="80" aria-describedby="lastNameErr">
             <p class="err" id="lastNameErr" aria-live="polite"></p>
           </div>
         </div>
-        <div class="field c-email">
+        <div class="field">
           <label for="email">Email</label>
           <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="emailErr">
           <p class="err" id="emailErr" aria-live="polite"></p>
@@ -185,21 +129,21 @@
           <p class="err" id="robotErr" aria-live="polite"></p>
         </div>
         <div class="buttons">
-          <button class="btn join-btn" id="joinBtn" type="button" data-magnetic>Join me</button>
-          <button class="btn btn-ghost check-btn" id="checkBtn" type="button">Check my subscription</button>
+          <button class="btn btn-sun" id="joinBtn" type="button">Join me</button>
+          <button class="btn btn-glass" id="checkBtn" type="button">Check my subscription</button>
         </div>
       </div>
     </div>
 
-    <aside class="slab panel brackets" id="slab" aria-label="Your request and the response">
-      <div class="slab-bar" aria-hidden="true"><i style="--c: var(--red)"></i><i style="--c: var(--gold)"></i><i style="--c: var(--mint)"></i></div>
-      <h2>YOUR REQUEST</h2>
+    <aside class="slab glass" id="slab" aria-label="Your request and the response">
+      <div class="slab-bar" aria-hidden="true"><i style="--c: var(--peach)"></i><i style="--c: var(--sun)"></i><i style="--c: var(--jungle)"></i></div>
+      <h2>Your request</h2>
       <div class="code-wrap">
         <pre class="route">POST /join</pre>
         <pre class="body" id="reqBody"></pre>
       </div>
       <hr class="divider">
-      <h2>RESPONSE</h2>
+      <h2>Response</h2>
       <div class="response" id="response" role="status" aria-live="polite">
         <p class="waiting">Nothing yet. Click Join me to send your request.</p>
       </div>
@@ -208,7 +152,7 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap"><span>ARMIN // quest 01</span><span><a href="/">Home</a> &nbsp; <a href="/about/">Profile</a></span></div>
+  <div class="wrap"><span>Armin, project 01</span><span><a href="/">Home</a><a href="/about/">About</a></span></div>
 </footer>
 
 <script>
@@ -507,34 +451,28 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-<script src="/assets/fx.js"></script>
+<script src="/assets/island.js"></script>
 <script>
 (function () {
-  // "Achievement unlocked" when someone joins: watch the Response panel.
+  // Celebrate when someone joins: watch the Response panel.
   var response = document.getElementById('response');
   new MutationObserver(function () {
     var title = response.querySelector('.reply-title');
     var ok = response.querySelector('.status.ok');
-    if (ok && title && /^Thank you for joining/.test(title.textContent) && window.FX) {
-      window.FX.toast('ACHIEVEMENT UNLOCKED', 'Joined the party');
-      if (!window.FX.calm && window.gsap) {
-        gsap.fromTo('#slab', { boxShadow: '0 0 0 rgba(61,255,168,0)' }, { boxShadow: '0 0 60px rgba(61,255,168,.45)', duration: 0.4, yoyo: true, repeat: 1 });
-      }
+    if (ok && title && /^Thank you for joining/.test(title.textContent) && window.Island) {
+      Island.toast('You’re on the island', 'Check your inbox for a thank-you.');
+      Island.petals();
     }
   }).observe(response, { childList: true });
 
-  if (!window.FX || window.FX.calm || !window.gsap) return;
-
-  // The page boots up.
+  if (!window.Island || Island.calm || !window.gsap) return;
   gsap.timeline({ delay: 0.1 })
-    .from('#joinTitle', { opacity: 0, y: 40, skewY: 4, duration: 0.8, ease: 'power4.out' })
-    .from('#joinIntro', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, '-=0.4')
-    .from('#steps .step', { opacity: 0, y: 24, duration: 0.5, stagger: 0.1, ease: 'back.out(1.8)' }, '-=0.3')
-    .from('#joinPanel', { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out' }, '-=0.2')
-    .from('#slab', { opacity: 0, x: 40, duration: 0.8, ease: 'power3.out' }, 0.3);
+    .from('.sky', { scale: 1.1, duration: 2.2, ease: 'power2.out', clearProps: 'transform' }, 0)
+    .from('#joinTitle', { opacity: 0, y: 40, filter: 'blur(10px)', duration: 1, ease: 'power3.out', clearProps: 'filter' }, 0.3)
+    .from('#joinIntro', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, 0.6)
+    .from('#steps .step', { opacity: 0, y: 24, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 0.75)
+    .from('#joinPanel', { opacity: 0, y: 30, duration: 0.9, ease: 'power3.out' }, 0.9)
+    .from('#slab', { opacity: 0, x: 40, duration: 1, ease: 'power3.out' }, 0.6);
 })();
 </script>
 </body>

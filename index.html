@@ -5,401 +5,214 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Armin</title>
 <meta name="description" content="Hi, I'm Armin. I'm building lots of projects as my creative space in AI.">
+<meta name="theme-color" content="#3B2F63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/neon.css">
+<link rel="preload" as="image" href="/assets/img/island.webp" type="image/webp">
+<link rel="stylesheet" href="/assets/island.css">
 <style>
-  /* Title screen */
-  .title-screen {
-    position: relative;
+  /* Hero: the island stays in view, words sit in the lower left */
+  .hero {
     min-height: 100svh;
     display: grid;
-    align-content: center;
-    padding: 7rem 0 4rem;
-    overflow: hidden;
+    align-content: end;
+    padding: 8rem 0 clamp(3rem, 8vh, 6rem);
   }
-  .title-screen::after {
-    /* glowing horizon line at the bottom */
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), var(--red), transparent);
-    box-shadow: 0 0 24px var(--cyan);
+  .hero-name { display: flex; }
+  .hero-name span { display: inline-block; }
+  .tagline { margin: 1rem 0 0; max-width: 28rem; font-size: clamp(1.125rem, 2vw, 1.4rem); line-height: 1.45; color: var(--cloud); text-shadow: 0 2px 20px rgba(40, 20, 60, .55); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .scroll-hint {
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin-top: 2.5rem;
+    font-size: .9375rem; color: var(--cloud-soft); text-decoration: none;
   }
-  .player-ready { color: var(--gold); }
-  .player-ready::before { animation: pulse 1.2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .25; } }
-  .title {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(4.5rem, 21vw, 17rem);
-    line-height: .88;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    color: var(--ice);
-    text-shadow: 0 0 40px rgba(0, 240, 255, .35), 0 0 90px rgba(139, 61, 255, .35);
-  }
-  .tagline {
-    margin: 1.25rem 0 0;
-    max-width: 30rem;
-    font-size: clamp(1.125rem, 1.9vw, 1.375rem);
-    line-height: 1.45;
-    color: var(--ice-soft);
-  }
-  .title-actions { display: flex; flex-wrap: wrap; gap: .875rem; margin-top: 2.25rem; }
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin: 2.75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .stats li {
-    display: flex;
-    flex-direction: column;
-    padding: .625rem 1rem;
-    min-width: 8.5rem;
-    background: rgba(13, 11, 44, .7);
-    border-left: 3px solid var(--c);
-    font-family: var(--mono);
-    font-size: .75rem;
-    letter-spacing: .06em;
-    color: var(--ice-faint);
-  }
-  .stats li b { font-family: var(--display); font-size: 1.375rem; letter-spacing: 0; color: var(--ice); }
+  .scroll-hint i { position: relative; width: 22px; height: 34px; border: 2px solid var(--cloud-soft); border-radius: 12px; }
+  .scroll-hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--cloud); animation: wheel 2s ease-in-out infinite; }
+  @keyframes wheel { 60% { transform: translateY(10px); opacity: 0; } 61% { transform: none; opacity: 0; } }
 
-  /* Marquee band */
-  .band {
-    position: relative;
-    z-index: 2;
-    padding: clamp(2.5rem, 6vw, 4rem) 0;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .band-row {
-    display: flex;
-    gap: .5em;
-    white-space: nowrap;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.75rem, 9vw, 7rem);
-    line-height: 1.05;
-    will-change: transform;
-  }
-  .band-row span { color: transparent; -webkit-text-stroke: 1.5px rgba(232, 241, 255, .55); }
-  .band-row span.on { color: var(--gold); -webkit-text-stroke: 0; text-shadow: 0 0 24px rgba(255, 209, 46, .45); }
-  .band-row .sep { color: var(--red); -webkit-text-stroke: 0; }
-  .band-row.second span.on { color: var(--cyan); text-shadow: 0 0 24px rgba(0, 240, 255, .45); }
-  .band-row.second .sep { color: var(--violet); }
-
-  /* Quests */
-  .quests { position: relative; z-index: 2; padding: clamp(5rem, 11vw, 8rem) 0 clamp(3rem, 7vw, 5rem); }
-  .quest-grid { display: grid; gap: 1.25rem; margin-top: clamp(2rem, 4vw, 3rem); }
-  .quest {
+  /* Projects */
+  .projects-head { max-width: 40rem; }
+  .project {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    overflow: hidden;
     text-decoration: none;
-    color: inherit;
-    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
   }
-  .quest:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-  .quest-art {
+  .project:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(20, 14, 40, .38), inset 0 1px 0 rgba(255, 255, 255, .18); }
+  .project-art {
     position: relative;
-    display: grid;
-    align-content: center;
-    gap: .7rem;
-    padding: clamp(1.75rem, 4vw, 3rem);
-    background:
-      linear-gradient(rgba(0, 240, 255, .07) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, rgba(0, 240, 255, .07) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(160deg, rgba(139, 61, 255, .35), rgba(0, 240, 255, .12));
-    border-right: 1px solid var(--line);
-    overflow: hidden;
+    display: grid; align-content: center; gap: .7rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: linear-gradient(150deg, rgba(111, 224, 210, .28), rgba(255, 158, 138, .22));
+    border-right: 1px solid var(--glass-line);
   }
-  .quest-art .row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-  .q-field { height: 2.6rem; background: rgba(6, 5, 26, .85); border: 1px solid rgba(232, 241, 255, .2); box-shadow: inset 4px 0 0 var(--c); }
-  .q-btn {
-    justify-self: start;
-    padding: .6rem 1.3rem;
-    background: var(--gold);
-    color: var(--void);
-    font-family: var(--display);
-    font-weight: 800;
-    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  }
-  .q-mail {
+  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .mini-field { height: 2.6rem; border-radius: 14px; background: rgba(255, 246, 240, .16); border: 1px solid var(--glass-line); }
+  .mini-btn { justify-self: start; padding: .65rem 1.3rem; border-radius: 999px; background: linear-gradient(120deg, #FFE0A8, var(--sun) 40%, var(--peach)); color: var(--night); font-weight: 600; font-size: .9375rem; }
+  .mini-mail {
     justify-self: end;
     max-width: 15rem;
-    padding: .75rem 1rem;
-    background: rgba(6, 5, 26, .92);
-    border: 1px solid var(--mint);
-    box-shadow: 0 0 22px rgba(61, 255, 168, .3);
-    font-size: .9375rem;
-    line-height: 1.35;
-    color: var(--ice-soft);
-    transform: rotate(-2deg);
+    margin-top: .5rem;
+    padding: .8rem 1rem;
+    border-radius: 18px;
+    background: rgba(255, 246, 240, .92);
+    color: var(--night);
+    font-size: .9375rem; line-height: 1.35;
+    box-shadow: 0 14px 30px rgba(20, 14, 40, .25);
   }
-  .q-mail b { display: block; color: var(--mint); font-family: var(--display); }
-  .quest-body { display: flex; flex-direction: column; padding: clamp(1.75rem, 4vw, 3rem); }
-  .quest-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; }
-  .quest-meta .num { color: var(--ice-faint); }
-  .tag-done { padding: .2rem .55rem; background: rgba(61, 255, 168, .14); color: var(--mint); border: 1px solid rgba(61, 255, 168, .5); }
-  .quest-body h3 { margin: 1rem 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.05; }
-  .quest-body p { margin: 1rem 0 0; color: var(--ice-soft); }
-  .loot { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-  .loot li { padding: .2rem .6rem; font-family: var(--mono); font-size: .8125rem; color: var(--cyan); border: 1px solid rgba(0, 240, 255, .35); background: rgba(0, 240, 255, .06); }
-  .quest-play { margin-top: auto; padding-top: 1.75rem; }
-  .quest-play span {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
+  .mini-mail b { display: block; font-family: var(--display); }
+  .project-body { display: flex; flex-direction: column; padding: clamp(1.5rem, 4vw, 3rem); }
+  .project-meta { display: flex; align-items: center; gap: .6rem; font-size: .9375rem; color: var(--cloud-faint); }
+  .done { padding: .2rem .7rem; border-radius: 999px; background: rgba(123, 211, 137, .2); border: 1px solid rgba(123, 211, 137, .6); color: #BFF2C7; font-weight: 600; font-size: .8125rem; }
+  .project-body .h3 { margin-top: 1rem; }
+  .project-body p { margin: .9rem 0 0; color: var(--cloud-soft); }
+  .go { margin-top: auto; padding-top: 1.5rem; font-weight: 600; color: var(--sun); }
+  .project:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+
+  .next {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-top: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+  }
+  .next-isle { flex: none; width: 4.5rem; }
+  .next p { margin: .35rem 0 0; color: var(--cloud-soft); }
+
+  /* Goal */
+  .goal { text-align: center; }
+  .goal-text {
+    margin: 0 auto;
+    max-width: 52rem;
     font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.125rem;
-    color: var(--gold);
+    font-weight: 300;
+    font-size: clamp(2rem, 4.8vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    text-shadow: 0 4px 40px rgba(20, 14, 40, .5);
   }
-  .quest-play span::before { content: ""; width: 0; height: 0; border: .45em solid transparent; border-left: .7em solid currentColor; border-right: 0; }
+  .goal-text strong { font-weight: 700; color: var(--sun); }
+  .goal .btn { margin-top: 2.25rem; }
 
-  .locked {
-    --bc: var(--violet);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 1.25rem;
-    padding: clamp(1.5rem, 3vw, 2rem) clamp(1.75rem, 4vw, 3rem);
-    border: 1px dashed rgba(139, 61, 255, .6);
-    background: rgba(139, 61, 255, .06);
-  }
-  .lock {
-    width: 3rem; height: 3rem;
-    display: grid; place-items: center;
-    border: 2px solid var(--violet);
-    color: var(--violet);
-    font-family: var(--mono);
-    font-weight: 700;
-    box-shadow: 0 0 18px rgba(139, 61, 255, .4);
-  }
-  .locked h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.375rem; }
-  .locked p { margin: .25rem 0 0; color: var(--ice-soft); }
-  .loading { position: relative; height: .375rem; margin-top: .875rem; max-width: 20rem; background: rgba(139, 61, 255, .2); overflow: hidden; }
-  .loading i { position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, var(--violet), var(--gold)); animation: load 2.2s ease-in-out infinite; }
-  @keyframes load { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
-
-  /* Profile teaser */
-  .profile { position: relative; z-index: 2; padding: clamp(3rem, 7vw, 5rem) 0; }
-  .profile-card {
-    --bc: var(--gold);
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) auto;
-    align-items: end;
-    gap: 2rem;
-    padding: clamp(2rem, 5vw, 3.5rem);
-  }
-  .profile-card .quote {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.625rem, 3.6vw, 2.75rem);
-    line-height: 1.15;
-  }
-
-  /* Final call */
-  .party { position: relative; z-index: 2; padding: clamp(5rem, 12vw, 9rem) 0; text-align: center; overflow: hidden; }
-  .party .h-section { font-size: clamp(2.75rem, 8vw, 6.5rem); }
-  .party .lede { margin-left: auto; margin-right: auto; }
-  .party .btn { margin-top: 2rem; height: 4rem; padding: 0 2.25rem; font-size: 1.25rem; }
-  .party-ring {
-    position: absolute;
-    left: 50%; top: 50%;
-    width: min(46rem, 120vw);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 240, 255, .25);
-    translate: -50% -50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .party-ring.r2 { width: min(32rem, 90vw); border-color: rgba(255, 46, 77, .3); border-style: dashed; }
+  /* Join */
+  .join-card { padding: clamp(2rem, 6vw, 4.5rem); text-align: center; }
+  .join-card .lede { margin-inline: auto; }
+  .join-card .btn { margin-top: 2rem; }
 
   @media (max-width: 52rem) {
-    .quest { grid-template-columns: 1fr; }
-    .quest-art { border-right: 0; border-bottom: 1px solid var(--line); }
-    .profile-card { grid-template-columns: 1fr; align-items: start; }
-  }
-  @media (max-width: 30rem) {
-    .title-actions .btn { flex: 1 1 100%; }
-    .quest-art .row { grid-template-columns: 1fr; }
-    .stats li { min-width: 0; flex: 1 1 40%; }
+    .project { grid-template-columns: 1fr; }
+    .project-art { border-right: 0; border-bottom: 1px solid var(--glass-line); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .player-ready::before, .loading i { animation: none; }
+    .scroll-hint i::after { animation: none; }
+    .project { transition: none; }
   }
 </style>
 </head>
 <body>
-<header class="hud">
-  <div class="wrap">
-    <a class="hud-player" href="/"><span class="hud-badge" aria-hidden="true">A</span>ARMIN</a>
-    <div class="hud-xp" aria-hidden="true"><span class="label">XP</span><span class="bar"><span class="fill"></span></span><span class="pct">0%</span></div>
-    <nav class="hud-nav" aria-label="Site">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Armin</span></a>
+    <nav class="nav" aria-label="Site">
       <a href="/" aria-current="page">Home</a>
-      <a href="/about/">Profile</a>
+      <a href="/about/">About</a>
       <a href="/join/">Join</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="title-screen" aria-labelledby="title">
-    <canvas class="fx-field" aria-hidden="true"></canvas>
+  <section class="hero" aria-labelledby="name">
     <div class="wrap">
-      <p class="hud-label player-ready" data-scramble data-now data-delay="0.2">PLAYER 1 READY</p>
-      <h1 class="title glitch" id="title" data-text="ARMIN">ARMIN</h1>
+      <h1 class="h-hero hero-name" id="name" aria-label="Armin"><span>A</span><span>r</span><span>m</span><span>i</span><span>n</span></h1>
       <p class="tagline" id="tagline">Building my creative space in AI, one project at a time.</p>
-      <div class="title-actions" id="titleActions">
-        <a class="btn btn-gold" href="#quests" data-magnetic><span class="key" aria-hidden="true">&#9654;</span>Press start</a>
-        <a class="btn btn-ghost" href="/join/" data-magnetic>Join the party</a>
+      <div class="actions" id="actions">
+        <a class="btn btn-sun" href="#projects">See my projects</a>
+        <a class="btn btn-glass" href="/join/">Join my list</a>
       </div>
-      <ul class="stats" id="stats" aria-label="Player stats">
-        <li style="--c: var(--cyan)">LEVEL<b data-count="1">1</b></li>
-        <li style="--c: var(--gold)">QUESTS DONE<b data-count="1">1</b></li>
-        <li style="--c: var(--red)">CLASS<b>AI builder</b></li>
-      </ul>
+      <a class="scroll-hint" id="hint" href="#projects"><i aria-hidden="true"></i>Scroll into the night</a>
     </div>
   </section>
 
-  <section class="band" aria-label="Build, learn, ship, level up">
-    <div class="band-row" data-dir="-1" aria-hidden="true">
-      <span class="on">BUILD</span><span class="sep">&#9656;</span><span>LEARN</span><span class="sep">&#9656;</span><span class="on">SHIP</span><span class="sep">&#9656;</span><span>LEVEL UP</span><span class="sep">&#9656;</span><span class="on">BUILD</span><span class="sep">&#9656;</span><span>LEARN</span><span class="sep">&#9656;</span><span class="on">SHIP</span><span class="sep">&#9656;</span><span>LEVEL UP</span><span class="sep">&#9656;</span>
-    </div>
-    <div class="band-row second" data-dir="1" aria-hidden="true">
-      <span>CREATE</span><span class="sep">&#9656;</span><span class="on">EXPLORE</span><span class="sep">&#9656;</span><span>REPEAT</span><span class="sep">&#9656;</span><span class="on">CREATE</span><span class="sep">&#9656;</span><span>EXPLORE</span><span class="sep">&#9656;</span><span class="on">REPEAT</span><span class="sep">&#9656;</span><span>CREATE</span><span class="sep">&#9656;</span><span class="on">EXPLORE</span><span class="sep">&#9656;</span>
-    </div>
-  </section>
-
-  <section class="quests" id="quests" aria-labelledby="quests-title">
+  <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-      <p class="hud-label" data-scramble>QUEST LOG</p>
-      <h2 class="h-section" id="quests-title" data-split>Every project is a quest.</h2>
-      <p class="lede" data-reveal>Here's what I've finished so far, and what's loading next.</p>
+      <div class="projects-head">
+        <p class="label">Projects</p>
+        <h2 class="h2" id="projects-title" data-split>Little islands I've built.</h2>
+        <p class="lede" data-reveal>Each project is its own small world. Here's the first one, and what's coming next.</p>
+      </div>
 
-      <div class="quest-grid">
-        <a class="quest panel brackets" href="/join/" data-tilt data-reveal>
-          <div class="quest-art" aria-hidden="true">
-            <div class="row"><div class="q-field" style="--c: var(--red)"></div><div class="q-field" style="--c: var(--cyan)"></div></div>
-            <div class="q-field" style="--c: var(--violet)"></div>
-            <div class="q-btn">Join me</div>
-            <div class="q-mail"><b>Thank you for joining!</b>This email came from the very first API I've built.</div>
-          </div>
-          <div class="quest-body">
-            <div class="quest-meta"><span class="num">QUEST 01</span><span class="tag-done">COMPLETED</span></div>
-            <h3>Join me: my first API</h3>
-            <p>Type your name and email, hit Join me, and a thank-you lands in your inbox. Behind the button: my own API, a robot check, and subscribe and unsubscribe links that really work.</p>
-            <ul class="loot" aria-label="Built with">
-              <li>Resend</li><li>reCAPTCHA</li><li>Vercel</li>
-            </ul>
-            <div class="quest-play"><span>Play this quest</span></div>
-          </div>
-        </a>
-
-        <div class="locked panel brackets" data-reveal>
-          <div class="lock" aria-hidden="true">02</div>
-          <div>
-            <h3>Next quest is loading</h3>
-            <p>I'm working on it. Join the party and you'll hear about it first.</p>
-            <div class="loading" aria-hidden="true"><i></i></div>
-          </div>
+      <a class="project glass" href="/join/" data-reveal>
+        <div class="project-art" aria-hidden="true">
+          <div class="mini-row"><div class="mini-field"></div><div class="mini-field"></div></div>
+          <div class="mini-field"></div>
+          <div class="mini-btn">Join me</div>
+          <div class="mini-mail" data-float><b>Thank you for joining!</b>This email came from the first API I built.</div>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="project-body">
+          <div class="project-meta"><span>Project 01</span><span class="done">Live</span></div>
+          <h3 class="h3">Join me: my first API</h3>
+          <p>Type your name and email, click Join me, and a thank-you lands in your inbox. Behind the button: my own API, a robot check, and subscribe and unsubscribe links that really work.</p>
+          <ul class="chips" aria-label="Built with"><li>Resend</li><li>reCAPTCHA</li><li>Vercel</li></ul>
+          <span class="go">Try it</span>
+        </div>
+      </a>
 
-  <section class="profile" aria-labelledby="profile-title">
-    <div class="wrap">
-      <div class="profile-card panel brackets" data-reveal>
+      <div class="next glass" data-reveal>
+        <svg class="next-isle" viewBox="0 0 72 56" aria-hidden="true" data-float>
+          <path d="M8 22h56l-8 14-10 6-6 12-6-10-10-4z" fill="#3B2F63" opacity=".85"/>
+          <path d="M6 22c4-5 14-7 30-7s26 2 30 7z" fill="#7BD389"/>
+          <path d="M36 16c0-6 2-10 5-13M41 3c-4 0-8 2-10 5M41 3c4 0 7 2 9 5M41 3c-1 3-1 6 1 8" fill="none" stroke="#7BD389" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M50 24v14" stroke="#6FE0D2" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+        </svg>
         <div>
-          <p class="hud-label" style="color: var(--gold)" data-scramble>PLAYER GOAL</p>
-          <h2 class="quote" id="profile-title">Create a lot of projects. Each one is part of my creative space, and a step in my AI career.</h2>
+          <h3 class="h3">The next island is forming</h3>
+          <p>I'm working on it. Join my list and you'll hear about it first.</p>
         </div>
-        <a class="btn btn-ghost" href="/about/" data-magnetic>View my profile</a>
       </div>
     </div>
   </section>
 
-  <section class="party" aria-labelledby="party-title">
-    <span class="party-ring" aria-hidden="true"></span>
-    <span class="party-ring r2" aria-hidden="true"></span>
+  <section class="section goal" aria-labelledby="goal-title">
     <div class="wrap">
-      <p class="hud-label" style="justify-content: center" data-scramble>MULTIPLAYER</p>
-      <h2 class="h-section" id="party-title" data-split>Join the party.</h2>
-      <p class="lede" data-reveal>Get an email every time I finish a new quest.</p>
-      <a class="btn btn-gold" href="/join/" data-magnetic data-reveal>Join my list</a>
+      <p class="label" style="justify-content: center">My goal</p>
+      <h2 class="goal-text" id="goal-title" data-split>Create a lot of projects. Each one is part of my creative space, and a step in my <strong>AI career</strong>.</h2>
+      <a class="btn btn-glass" href="/about/" data-reveal>More about me</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="join-title" style="padding-top: 0">
+    <div class="wrap">
+      <div class="join-card glass" data-reveal>
+        <h2 class="h2" id="join-title">Come along for the ride.</h2>
+        <p class="lede">Get an email each time I finish a new project. No spam, and you can unsubscribe anytime.</p>
+        <a class="btn btn-sun" href="/join/">Join my list</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap"><span>ARMIN // creative space in AI</span><span><a href="/about/">Profile</a> &nbsp; <a href="/join/">Join</a></span></div>
+  <div class="wrap"><span>Armin, building a creative space in AI</span><span><a href="/about/">About</a><a href="/join/">Join</a></span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-<script src="/assets/fx.js"></script>
+<script src="/assets/island.js"></script>
 <script>
 (function () {
-  // Keep "ARMIN" on one line.
-  var title = document.getElementById('title');
-  function fit() {
-    title.style.fontSize = '';
-    var room = title.parentElement.clientWidth;
-    if (title.scrollWidth > room) {
-      var size = parseFloat(getComputedStyle(title).fontSize);
-      title.style.fontSize = Math.floor(size * room / title.scrollWidth * 0.98) + 'px';
-    }
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-
-  if (!window.FX || window.FX.calm || !window.gsap) return;
-
-  // Title screen intro: the name powers on, then everything else boots up.
-  var tl = gsap.timeline({ delay: 0.15 });
-  tl.from(title, { opacity: 0, scale: 1.25, filter: 'blur(18px)', duration: 0.9, ease: 'power4.out' })
-    .to(title, { skewX: 14, duration: 0.06, repeat: 3, yoyo: true, ease: 'none' }, '-=0.25')
-    .set(title, { skewX: 0 })
-    .from('#tagline', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.1')
-    .from('#titleActions .btn', { y: 24, opacity: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.1 }, '-=0.35')
-    .from('#stats li', { x: -30, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08 }, '-=0.3');
-
-  // The title drifts up and fades as you scroll away.
-  gsap.to('.title-screen .wrap', {
-    yPercent: -18, opacity: 0.2, ease: 'none',
-    scrollTrigger: { trigger: '.title-screen', start: 'top top', end: 'bottom top', scrub: true }
-  });
-
-  // Band rows slide in opposite directions with the scroll.
-  gsap.utils.toArray('.band-row').forEach(function (row) {
-    var dir = parseFloat(row.getAttribute('data-dir'));
-    gsap.fromTo(row,
-      { x: function () { return dir < 0 ? 0 : -row.scrollWidth / 2.5; } },
-      { x: function () { return dir < 0 ? -row.scrollWidth / 2.5 : 0; }, ease: 'none',
-        scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
-  });
-
-  // The quest preview's email card floats.
-  gsap.to('.q-mail', { y: -10, duration: 2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-
-  // Rings behind the final call spin as you scroll.
-  gsap.to('.party-ring', {
-    rotate: function (i) { return i ? -180 : 120; }, scale: function (i) { return i ? 1.15 : 0.9; }, ease: 'none',
-    scrollTrigger: { trigger: '.party', start: 'top bottom', end: 'bottom top', scrub: true }
-  });
+  if (!window.Island || Island.calm || !window.gsap) return;
+  // Opening moment: the camera settles on the island, then the name drifts up out of the clouds.
+  gsap.timeline({ delay: 0.1 })
+    .from('.sky', { scale: 1.15, duration: 2.6, ease: 'power2.out', clearProps: 'transform' }, 0)
+    .from('.top-inner', { y: -30, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.6)
+    .from('#name span', { yPercent: 110, opacity: 0, filter: 'blur(12px)', duration: 1.3, stagger: 0.09, ease: 'power3.out', clearProps: 'filter' }, 0.7)
+    .from('#tagline', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out' }, 1.3)
+    .from('#actions', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.5)
+    .from('#hint', { opacity: 0, duration: 0.8 }, 1.9);
 })();
 </script>
 </body>

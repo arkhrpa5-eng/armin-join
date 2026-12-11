@@ -3,331 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Armin's profile</title>
-<meta name="description" content="Player profile: Armin, building lots of projects as a creative space in AI.">
+<title>About Armin</title>
+<meta name="description" content="Armin is building a creative space in AI, one project at a time.">
+<meta name="theme-color" content="#3B2F63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/neon.css">
+<link rel="preload" as="image" href="/assets/img/island.webp" type="image/webp">
+<link rel="stylesheet" href="/assets/island.css">
 <style>
-  /* Profile hero */
-  .profile-hero {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    align-content: center;
-    padding: 7rem 0 4rem;
-    overflow: hidden;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .name {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(4rem, 15vw, 12rem);
-    line-height: .9;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    background: linear-gradient(95deg, var(--ice) 10%, var(--cyan) 45%, var(--violet) 75%, var(--red) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 28px rgba(0, 240, 255, .3));
-  }
-  .class-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-    margin: 1.25rem 0 0;
-    font-family: var(--mono);
-    font-size: .875rem;
-    color: var(--ice-faint);
-  }
-  .class-line b { color: var(--gold); font-weight: 700; }
-  .intro { margin: 1.5rem 0 0; max-width: 32rem; font-size: clamp(1.125rem, 1.9vw, 1.3125rem); line-height: 1.5; color: var(--ice-soft); }
+  .intro-sec { min-height: 88svh; display: grid; align-content: end; padding: 8rem 0 clamp(3rem, 8vh, 5rem); }
+  .intro-card { max-width: 40rem; padding: clamp(1.75rem, 4vw, 2.75rem); }
+  .intro-card .h-hero { font-size: clamp(3.5rem, 11vw, 7rem); }
+  .facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .facts li { padding: .35rem .85rem; border-radius: 999px; background: rgba(255, 246, 240, .12); border: 1px solid var(--glass-line); font-size: .9375rem; color: var(--cloud-soft); }
+  .facts b { color: var(--cloud); font-weight: 600; }
 
-  /* Emblem: spinning rings around a hex badge */
-  .emblem { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin-left: auto; }
-  .emblem .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0, 240, 255, .5); border-top-color: transparent; border-bottom-color: transparent; }
-  .emblem .ring.r2 { inset: 9%; border-color: rgba(255, 46, 77, .55); border-left-color: transparent; border-right-color: transparent; border-style: dashed; }
-  .emblem .ring.r3 { inset: 18%; border-color: rgba(255, 209, 46, .5); border-top-color: transparent; }
-  .emblem .hex {
-    position: absolute;
-    inset: 27%;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(140deg, var(--violet), var(--cyan));
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    color: var(--void);
-  }
-  .emblem .lvl {
-    position: absolute;
-    right: 4%;
-    bottom: 10%;
-    padding: .3rem .7rem;
-    background: var(--gold);
-    color: var(--void);
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: .8125rem;
-    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-  }
-  .emblem .ring { animation: spin 14s linear infinite; }
-  .emblem .ring.r2 { animation-duration: 22s; animation-direction: reverse; }
-  .emblem .ring.r3 { animation-duration: 9s; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Skills unlocked */
-  .skills { position: relative; z-index: 2; padding: clamp(4rem, 9vw, 7rem) 0; }
-  .skill-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 1rem;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .skill {
-    --bc: var(--c);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-    padding: 1.25rem;
-  }
-  .skill .icon {
-    width: 3rem; height: 3rem;
-    display: grid; place-items: center;
-    background: color-mix(in srgb, var(--c) 18%, transparent);
-    border: 1.5px solid var(--c);
-    color: var(--c);
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: .875rem;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-  .skill h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.125rem; }
-  .skill p { margin: .125rem 0 0; font-size: .9375rem; color: var(--ice-soft); line-height: 1.4; }
-
-  /* Goal, pinned while its words light up */
-  .goal { position: relative; z-index: 2; }
-  .goal-inner { min-height: 100svh; display: grid; align-content: center; padding: 6rem 0; }
+  /* Goal: pinned, words light up as you scroll */
+  .goal { min-height: 100svh; display: grid; align-content: center; text-align: center; }
   .goal-text {
-    margin: 0;
-    max-width: 22ch;
+    margin: 0 auto;
+    max-width: 54rem;
     font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2rem, 5.4vw, 4.5rem);
-    line-height: 1.08;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    text-shadow: 0 4px 40px rgba(20, 14, 40, .5);
   }
-  .goal-text .hl { color: var(--gold); }
+  .goal-text strong { font-weight: 700; color: var(--sun); }
+  .goal-text .w { opacity: .25; }
+  .no-anim .goal-text .w { opacity: 1; }
 
-  /* Mission log */
-  .log { position: relative; z-index: 2; padding: clamp(4rem, 9vw, 7rem) 0; }
-  .timeline { position: relative; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0 0 0 2.75rem; }
-  .timeline ol { margin: 0; padding: 0; list-style: none; }
-  .timeline .track, .timeline .progress { position: absolute; left: .75rem; top: .5rem; bottom: .5rem; width: 2px; }
-  .timeline .track { background: var(--line); }
-  .timeline .progress { background: linear-gradient(var(--cyan), var(--violet), var(--gold)); box-shadow: 0 0 12px var(--cyan); transform-origin: top; }
-  .mission { position: relative; padding: 0 0 2.25rem; }
-  .mission:last-child { padding-bottom: 0; }
-  .mission::before {
-    content: "";
-    position: absolute;
-    left: -2.45rem;
-    top: .35rem;
-    width: 1rem; height: 1rem;
-    background: var(--void);
-    border: 2px solid var(--cyan);
-    transform: rotate(45deg);
-    box-shadow: 0 0 12px rgba(0, 240, 255, .6);
-  }
-  .mission.next::before { border-color: var(--violet); border-style: dashed; box-shadow: none; }
-  .mission .when { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; color: var(--mint); }
-  .mission.next .when { color: var(--violet); }
-  .mission h3 { margin: .25rem 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
-  .mission p { margin: .25rem 0 0; max-width: 36rem; color: var(--ice-soft); }
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: clamp(2rem, 5vw, 3rem) 0 0; padding: 0; list-style: none; }
+  .skill { display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+  .skill:hover { transform: translateY(-4px); }
+  .skill-icon { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 16px; background: var(--c); color: var(--night); font-size: 1.375rem; box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 45%, transparent); }
+  .skill .h3 { font-size: 1.1875rem; }
+  .skill p { margin: .3rem 0 0; font-size: .9688rem; color: var(--cloud-soft); }
 
-  /* Final call */
-  .party { position: relative; z-index: 2; padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 11vw, 8rem); }
-  .party-card {
-    --bc: var(--gold);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 2rem;
-    padding: clamp(2rem, 5vw, 3.5rem);
-    background:
-      linear-gradient(120deg, rgba(139, 61, 255, .3), rgba(255, 46, 77, .18)),
-      var(--panel);
-  }
-  .party-card .h-section { font-size: clamp(2rem, 5vw, 3.75rem); }
+  /* Path: a winding trail of stepping stones */
+  .trail { position: relative; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0 0 0 3rem; list-style: none; }
+  .trail-line { position: absolute; left: .9rem; top: .5rem; bottom: .5rem; width: 2px; background: rgba(255, 246, 240, .2); border-radius: 2px; }
+  .trail-fill { position: absolute; left: .9rem; top: .5rem; width: 2px; height: calc(100% - 1rem); background: linear-gradient(var(--sun), var(--peach), var(--lagoon)); border-radius: 2px; transform-origin: top; }
+  .stop { position: relative; padding: 0 0 2.25rem; }
+  .stop::before { content: ""; position: absolute; left: -2.55rem; top: .45rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 5px rgba(255, 194, 122, .2), 0 0 18px var(--sun); }
+  .stop.next::before { background: transparent; border: 2px dashed var(--lagoon); box-shadow: none; }
+  .stop .when { font-size: .875rem; font-weight: 600; color: var(--lagoon); }
+  .stop .h3 { font-size: 1.3125rem; margin-top: .15rem; }
+  .stop p { margin: .3rem 0 0; color: var(--cloud-soft); max-width: 34rem; }
 
-  @media (max-width: 52rem) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .emblem { width: min(70vw, 16rem); margin: 0; order: -1; }
-    .party-card { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .emblem .ring { animation: none; }
-  }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.75rem, 5vw, 3.5rem); }
+  .cta .lede { margin-top: .6rem; }
+
+  @media (prefers-reduced-motion: reduce) { .skill { transition: none; } }
 </style>
 </head>
 <body>
-<header class="hud">
-  <div class="wrap">
-    <a class="hud-player" href="/"><span class="hud-badge" aria-hidden="true">A</span>ARMIN</a>
-    <div class="hud-xp" aria-hidden="true"><span class="label">XP</span><span class="bar"><span class="fill"></span></span><span class="pct">0%</span></div>
-    <nav class="hud-nav" aria-label="Site">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Armin</span></a>
+    <nav class="nav" aria-label="Site">
       <a href="/">Home</a>
-      <a href="/about/" aria-current="page">Profile</a>
+      <a href="/about/" aria-current="page">About</a>
       <a href="/join/">Join</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="profile-hero" aria-labelledby="name">
-    <canvas class="fx-field" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="hud-label" data-scramble data-now>PLAYER PROFILE</p>
-        <h1 class="name" id="name">ARMIN</h1>
-        <p class="class-line" id="classLine"><span>CLASS <b>AI builder</b></span><span>LEVEL <b>1</b></span><span>STATUS <b>building</b></span></p>
-        <p class="intro" id="intro">Hey, I'm Armin. I'm building my creative space in AI, one project at a time, and this is where I keep track of every quest.</p>
-      </div>
-      <div class="emblem" id="emblem" aria-hidden="true">
-        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
-        <span class="hex">A</span>
-        <span class="lvl">LVL 1</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="goal" aria-labelledby="goal-label">
-    <div class="goal-inner">
-      <div class="wrap">
-        <p class="hud-label" id="goal-label" style="color: var(--gold)">MAIN QUEST</p>
-        <p class="goal-text" id="goalText">Create a lot of projects. Each one is part of my creative space, and a step in my <span class="hl">AI career</span>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills" aria-labelledby="skills-title">
+  <section class="intro-sec" aria-labelledby="name">
     <div class="wrap">
-      <p class="hud-label" data-scramble>SKILLS UNLOCKED</p>
-      <h2 class="h-section" id="skills-title" data-split>What I can do so far.</h2>
-      <ul class="skill-grid">
-        <li class="skill panel brackets" style="--c: var(--cyan)" data-reveal><span class="icon" aria-hidden="true">API</span><div><h3>Build an API</h3><p>Code that takes a request and does a job.</p></div></li>
-        <li class="skill panel brackets" style="--c: var(--gold)" data-reveal><span class="icon" aria-hidden="true">@</span><div><h3>Send emails</h3><p>Thank-yous delivered through Resend.</p></div></li>
-        <li class="skill panel brackets" style="--c: var(--red)" data-reveal><span class="icon" aria-hidden="true">BOT</span><div><h3>Block bots</h3><p>A reCAPTCHA check on my form.</p></div></li>
-        <li class="skill panel brackets" style="--c: var(--violet)" data-reveal><span class="icon" aria-hidden="true">GO</span><div><h3>Ship it live</h3><p>Deployed for anyone to use on Vercel.</p></div></li>
-        <li class="skill panel brackets" style="--c: var(--mint)" data-reveal><span class="icon" aria-hidden="true">FX</span><div><h3>Animate the web</h3><p>Scroll effects like these, made with GSAP.</p></div></li>
+      <div class="intro-card glass" id="introCard">
+        <p class="label">About me</p>
+        <h1 class="h-hero" id="name">Hey, I'm Armin.</h1>
+        <p class="lede">I'm building my creative space in AI, one project at a time. This is where I keep track of what I've made and where I'm headed.</p>
+        <ul class="facts">
+          <li>Into <b>AI</b></li>
+          <li>Projects live <b>1</b></li>
+          <li>Right now <b>building</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="goal" aria-labelledby="goal-text">
+    <div class="wrap">
+      <p class="label" style="justify-content: center">My goal</p>
+      <p class="goal-text" id="goal-text">Create a lot of projects. Each one is part of my creative space, and a step in my <strong>AI career</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <p class="label">What I've learned</p>
+      <h2 class="h2" id="skills-title" data-split>What I can do so far.</h2>
+      <ul class="skills">
+        <li class="skill glass" style="--c: var(--sun)" data-reveal><span class="skill-icon" aria-hidden="true">&#9881;</span><div><h3 class="h3">Build an API</h3><p>Code that takes a request and does a job.</p></div></li>
+        <li class="skill glass" style="--c: var(--peach)" data-reveal><span class="skill-icon" aria-hidden="true">&#9993;</span><div><h3 class="h3">Send emails</h3><p>Thank-yous delivered through Resend.</p></div></li>
+        <li class="skill glass" style="--c: var(--lagoon)" data-reveal><span class="skill-icon" aria-hidden="true">&#10003;</span><div><h3 class="h3">Block bots</h3><p>A reCAPTCHA check on my form.</p></div></li>
+        <li class="skill glass" style="--c: var(--jungle)" data-reveal><span class="skill-icon" aria-hidden="true">&#8599;</span><div><h3 class="h3">Ship it live</h3><p>Deployed for anyone to use on Vercel.</p></div></li>
+        <li class="skill glass" style="--c: #C9B6FF" data-reveal><span class="skill-icon" aria-hidden="true">&#10022;</span><div><h3 class="h3">Animate the web</h3><p>Scroll effects like these, made with GSAP.</p></div></li>
       </ul>
     </div>
   </section>
 
-  <section class="log" aria-labelledby="log-title">
+  <section class="section" aria-labelledby="trail-title" style="padding-top: 0">
     <div class="wrap">
-      <p class="hud-label" data-scramble>MISSION LOG</p>
-      <h2 class="h-section" id="log-title" data-split>How I got here.</h2>
-      <div class="timeline" id="timeline">
-        <span class="track" aria-hidden="true"></span><span class="progress" aria-hidden="true"></span>
-        <ol>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Built my first page</h3><p>An intro and a form that asks for your name and email.</p></li>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Wrote my first API</h3><p>Click Join me and it sends you a thank-you email through Resend.</p></li>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Went live</h3><p>Put it on the internet with GitHub and Vercel.</p></li>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Added a robot check</h3><p>reCAPTCHA keeps bots from flooding my list.</p></li>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Gave people control</h3><p>Subscribe, unsubscribe and check-your-status, all working.</p></li>
-        <li class="mission" data-reveal><span class="when">COMPLETE</span><h3>Built this site</h3><p>A home for every project, with neon and lots of motion.</p></li>
-        <li class="mission next" data-reveal><span class="when">IN PROGRESS</span><h3>Next: AI projects</h3><p>The main quest continues.</p></li>
-        </ol>
-      </div>
+      <p class="label">The path so far</p>
+      <h2 class="h2" id="trail-title" data-split>How I got here.</h2>
+      <ol class="trail" id="trail">
+        <span class="trail-line" aria-hidden="true"></span><span class="trail-fill" id="trailFill" aria-hidden="true"></span>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Built my first page</h3><p>An intro and a form that asks for your name and email.</p></li>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Wrote my first API</h3><p>Click Join me and it sends you a thank-you email through Resend.</p></li>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Went live</h3><p>Put it on the internet with GitHub and Vercel.</p></li>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Added a robot check</h3><p>reCAPTCHA keeps bots from flooding my list.</p></li>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Gave people control</h3><p>Subscribe, unsubscribe and check your status, all working.</p></li>
+        <li class="stop" data-reveal><span class="when">Done</span><h3 class="h3">Built this site</h3><p>A floating island above the clouds, with motion that follows your scroll.</p></li>
+        <li class="stop next" data-reveal><span class="when">Up next</span><h3 class="h3">AI projects</h3><p>The journey continues.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="party" aria-labelledby="party-title">
+  <section class="section" aria-labelledby="cta-title" style="padding-top: 0">
     <div class="wrap">
-      <div class="party-card panel brackets" data-reveal>
+      <div class="cta glass" data-reveal>
         <div>
-          <p class="hud-label" style="color: var(--gold)">MULTIPLAYER</p>
-          <h2 class="h-section" id="party-title">Follow along as I level up.</h2>
-          <p class="lede">Join my list and you'll hear about each new quest when it's done.</p>
+          <h2 class="h2" id="cta-title" style="font-size: clamp(1.875rem, 4vw, 2.75rem)">Follow along as I grow.</h2>
+          <p class="lede">Join my list and you'll hear about each new project when it's done.</p>
         </div>
-        <a class="btn btn-gold" href="/join/" data-magnetic>Join the party</a>
+        <a class="btn btn-sun" href="/join/">Join my list</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap"><span>ARMIN // creative space in AI</span><span><a href="/">Home</a> &nbsp; <a href="/join/">Join</a></span></div>
+  <div class="wrap"><span>Armin, building a creative space in AI</span><span><a href="/">Home</a><a href="/join/">Join</a></span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-<script src="/assets/fx.js"></script>
+<script src="/assets/island.js"></script>
 <script>
 (function () {
-  // Keep "ARMIN" on one line.
-  var name = document.getElementById('name');
-  function fit() {
-    name.style.fontSize = '';
-    var room = name.parentElement.clientWidth;
-    if (name.scrollWidth > room) {
-      var size = parseFloat(getComputedStyle(name).fontSize);
-      name.style.fontSize = Math.floor(size * room / name.scrollWidth * 0.98) + 'px';
-    }
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var ready = window.Island && !Island.calm && window.gsap && window.ScrollTrigger && window.SplitText;
+  if (!ready) { document.documentElement.classList.add('no-anim'); return; }
 
-  if (!window.FX || window.FX.calm || !window.gsap) return;
+  gsap.timeline({ delay: 0.1 })
+    .from('.sky', { scale: 1.12, duration: 2.4, ease: 'power2.out', clearProps: 'transform' }, 0)
+    .from('#introCard', { y: 60, opacity: 0, filter: 'blur(10px)', duration: 1.3, ease: 'power3.out', clearProps: 'filter' }, 0.5);
 
-  // Profile loads in: the name glitches on, the emblem spins up.
-  var tl = gsap.timeline({ delay: 0.1 });
-  tl.from(name, { opacity: 0, x: -60, skewX: -20, duration: 0.8, ease: 'power4.out' })
-    .from('#classLine span', { opacity: 0, y: 14, duration: 0.4, stagger: 0.08, ease: 'power3.out' }, '-=0.3')
-    .from('#intro', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, '-=0.2')
-    .from('#emblem .hex', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(1.7)' }, 0.2)
-    .from('#emblem .ring', { scale: 0.3, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, 0.3)
-    .from('#emblem .lvl', { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 1);
-
-  // The emblem tilts toward your mouse.
-  var emblem = document.getElementById('emblem');
-  gsap.set(emblem, { transformPerspective: 700 });
-  var ex = gsap.quickTo(emblem, 'rotationY', { duration: 0.6, ease: 'power3.out' });
-  var ey = gsap.quickTo(emblem, 'rotationX', { duration: 0.6, ease: 'power3.out' });
-  document.querySelector('.profile-hero').addEventListener('pointermove', function (e) {
-    ex((e.clientX / window.innerWidth - 0.5) * 30);
-    ey(-(e.clientY / window.innerHeight - 0.5) * 30);
+  // Goal: pin it and let each word light up like the sun coming out.
+  var split = new SplitText('#goal-text', { type: 'words', wordsClass: 'w' });
+  gsap.to(split.words, {
+    opacity: 1, stagger: 0.1, ease: 'none',
+    scrollTrigger: { trigger: '.goal', start: 'top top', end: '+=120%', scrub: 0.6, pin: true }
   });
 
-  // The main quest pins in place while its words light up.
-  var words = window.SplitText ? SplitText.create('#goalText', { type: 'words' }).words : [document.getElementById('goalText')];
-  gsap.timeline({ scrollTrigger: { trigger: '.goal', start: 'top top', end: '+=120%', pin: true, scrub: 0.6 } })
-    .fromTo(words, { opacity: 0.12, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', stagger: 0.08, ease: 'none' });
-
-  // The mission log's line draws itself as you scroll.
-  gsap.fromTo('#timeline .progress', { scaleY: 0 }, {
+  // The path draws itself as you walk down it.
+  gsap.fromTo('#trailFill', { scaleY: 0 }, {
     scaleY: 1, ease: 'none',
-    scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 60%', scrub: true }
-  });
-
-  // Skill icons spin in.
-  gsap.from('.skill .icon', {
-    rotate: -180, scale: 0, duration: 0.8, ease: 'back.out(2)', stagger: 0.08,
-    scrollTrigger: { trigger: '.skill-grid', start: 'top 85%' }
+    scrollTrigger: { trigger: '#trail', start: 'top 70%', end: 'bottom 70%', scrub: 0.5 }
   });
 })();
 </script>

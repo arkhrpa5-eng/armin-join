@@ -1,0 +1,260 @@
+/* Floating island: a calm sunset world above the clouds. Shared by every page. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap");
+
+:root {
+  --night: #1C1938;        /* deep twilight, used for glass and text on light */
+  --dusk: #3B2F63;         /* lavender sky */
+  --sun: #FFC27A;          /* the sun on the horizon */
+  --peach: #FF9E8A;        /* lit cloud edges */
+  --lagoon: #6FE0D2;       /* the island pool */
+  --jungle: #7BD389;       /* palm leaves */
+  --cloud: #FFF6F0;        /* text */
+  --cloud-soft: rgba(255, 246, 240, .82);
+  --cloud-faint: rgba(255, 246, 240, .62);
+  --glass: rgba(28, 25, 56, .38);
+  --glass-strong: rgba(28, 25, 56, .58);
+  --glass-line: rgba(255, 246, 240, .22);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+  --radius: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--cloud);
+  background: var(--dusk);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--sun); color: var(--night); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* ---------- The sky: fixed behind everything ---------- */
+.sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.sky-img {
+  position: absolute;
+  inset: -4%;
+  background: var(--dusk) url("/assets/img/island.jpg") center 42% / cover no-repeat;
+  background-image: image-set(url("/assets/img/island.webp") type("image/webp"), url("/assets/img/island.jpg") type("image/jpeg"));
+  transform-origin: 50% 45%;
+  will-change: transform;
+}
+@media (max-width: 40rem) {
+  .sky-img { background-image: image-set(url("/assets/img/island-900.webp") type("image/webp"), url("/assets/img/island.jpg") type("image/jpeg")); }
+}
+/* Soft shade so text stays readable; deepens into night as you scroll. */
+.sky-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(28, 25, 56, .35) 0%, rgba(28, 25, 56, 0) 22%, rgba(28, 25, 56, 0) 55%, rgba(28, 25, 56, .55) 100%);
+}
+.sky-dusk {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0F0D26 0%, rgba(30, 24, 70, .92) 45%, rgba(60, 40, 90, .75) 100%);
+  opacity: 0;
+}
+.sky-stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.sky-glow {
+  /* warm haze around the sun */
+  position: absolute; left: 50%; top: 30%;
+  width: 70vmax; height: 40vmax;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 194, 122, .35), rgba(255, 194, 122, 0));
+  mix-blend-mode: screen;
+  animation: breathe 9s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.08); } }
+
+/* Drifting cloud wisps in front of the picture */
+.wisp {
+  position: absolute;
+  left: -40vw;
+  width: 60vw; height: 9vw;
+  min-height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 240, 235, .55), rgba(255, 240, 235, 0));
+  filter: blur(14px);
+  animation: drift 70s linear infinite;
+}
+.wisp.w1 { top: 62%; animation-duration: 80s; }
+.wisp.w2 { top: 78%; width: 80vw; animation-duration: 110s; animation-delay: -40s; opacity: .8; }
+.wisp.w3 { top: 18%; width: 45vw; animation-duration: 95s; animation-delay: -70s; opacity: .5; }
+@keyframes drift { to { transform: translateX(150vw); } }
+
+/* Birds gliding across the sunset */
+.bird {
+  position: absolute;
+  width: 26px; height: 12px;
+  color: rgba(40, 28, 52, .75);
+  animation: fly 46s linear infinite;
+}
+.bird svg { width: 100%; height: 100%; animation: flap .9s ease-in-out infinite; transform-origin: 50% 60%; }
+.bird.b1 { top: 20%; animation-delay: -6s; }
+.bird.b2 { top: 23%; width: 20px; animation-delay: -8s; }
+.bird.b3 { top: 17%; width: 18px; animation-delay: -27s; animation-duration: 58s; }
+@keyframes fly { from { transform: translate(-10vw, 0); } 50% { transform: translate(55vw, -3vh); } to { transform: translate(115vw, 1vh); } }
+@keyframes flap { 50% { transform: scaleY(.45); } }
+
+/* ---------- Layout ---------- */
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+main, .top, .foot { position: relative; z-index: 2; }
+
+/* Top bar: a floating glass pill */
+.top {
+  position: fixed;
+  top: 1rem; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.top-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 2rem);
+  padding: .5rem .5rem .5rem 1.25rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 40px rgba(20, 14, 40, .25);
+  transition: background-color .4s;
+}
+.top.scrolled .top-inner { background: var(--glass-strong); }
+.brand { display: flex; align-items: center; gap: .55rem; font-family: var(--display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.brand-dot { width: .7rem; height: .7rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE3B8, var(--sun) 55%, var(--peach)); box-shadow: 0 0 14px var(--sun); }
+.nav { display: flex; gap: .25rem; }
+.nav a {
+  padding: .5rem .95rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: .9375rem;
+  text-decoration: none;
+  color: var(--cloud-soft);
+  transition: background-color .2s, color .2s;
+}
+.nav a:hover { background: rgba(255, 246, 240, .12); color: var(--cloud); }
+.nav a[aria-current="page"] { background: var(--cloud); color: var(--night); }
+
+/* Glass card */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 20px 60px rgba(20, 14, 40, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* Type */
+.h-hero {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(4rem, 15vw, 11rem);
+  line-height: .9;
+  letter-spacing: -.035em;
+  text-shadow: 0 6px 50px rgba(60, 30, 80, .45);
+}
+.h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -.01em; }
+.lede { margin: 1rem 0 0; max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--cloud-soft); text-wrap: pretty; }
+.note { font-size: .9375rem; color: var(--cloud-faint); }
+.label { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1rem; font-weight: 600; font-size: .9375rem; color: var(--sun); }
+.label::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  font: 600 1rem/1 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, background-color .25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-sun {
+  color: var(--night);
+  background: linear-gradient(120deg, #FFE0A8, var(--sun) 40%, var(--peach));
+  box-shadow: 0 10px 30px rgba(255, 158, 138, .45), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.btn-sun:hover { box-shadow: 0 14px 40px rgba(255, 158, 138, .6), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-glass {
+  color: var(--cloud);
+  background: rgba(255, 246, 240, .12);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn-glass:hover { background: rgba(255, 246, 240, .22); }
+.btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.chips li { padding: .3rem .8rem; border-radius: 999px; font-size: .875rem; font-weight: 500; background: rgba(255, 246, 240, .12); border: 1px solid var(--glass-line); }
+
+/* Sections */
+.section { padding: clamp(5rem, 12vw, 9rem) 0; }
+
+/* Footer */
+.foot { padding: 2.5rem 0 3rem; font-size: .9375rem; color: var(--cloud-faint); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.foot a { color: var(--cloud-soft); text-decoration: none; margin-left: 1rem; }
+.foot a:hover { color: var(--cloud); text-decoration: underline; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%; bottom: 1.5rem;
+  z-index: 50;
+  display: flex; align-items: center; gap: .9rem;
+  padding: .9rem 1.4rem .9rem 1rem;
+  transform: translate(-50%, 160%);
+  transition: transform .6s cubic-bezier(.2, .9, .2, 1);
+}
+.toast.show { transform: translate(-50%, 0); }
+.toast-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: linear-gradient(135deg, var(--lagoon), var(--jungle)); color: var(--night); font-size: 1.25rem; }
+.toast b { display: block; font-family: var(--display); font-size: 1.0625rem; }
+.toast .toast-text { display: block; font-size: .9375rem; color: var(--cloud-soft); }
+
+/* Floating petals for celebrations */
+.petal { position: fixed; z-index: 49; top: -2rem; width: 14px; height: 10px; border-radius: 70% 0; pointer-events: none; }
+
+@media (max-width: 34rem) {
+  .top-inner { padding-left: 1rem; gap: .5rem; }
+  .brand span:last-child { display: none; }
+  .nav a { padding: .45rem .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wisp, .bird, .bird svg, .sky-glow { animation: none; }
+  .bird { display: none; }
+  .btn, .toast { transition: none; }
+}
