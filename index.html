@@ -31,54 +31,79 @@
   .scroll-hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--cloud); animation: wheel 2s ease-in-out infinite; }
   @keyframes wheel { 60% { transform: translateY(10px); opacity: 0; } 61% { transform: none; opacity: 0; } }
 
-  /* Projects */
-  .projects-head { max-width: 40rem; }
-  .project {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    margin-top: clamp(2rem, 5vw, 3.5rem);
-    overflow: hidden;
-    text-decoration: none;
-    transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
-  }
-  .project:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(20, 14, 40, .38), inset 0 1px 0 rgba(255, 255, 255, .18); }
-  .project-art {
+  /* Project reel: scenes slide sideways while you scroll, captions play like subtitles */
+  .reel { position: relative; padding: clamp(5rem, 10vw, 7rem) 0 0; }
+  .reel-head { max-width: 40rem; }
+  .reel-viewport { overflow: hidden; }
+  .reel-track { display: flex; gap: clamp(1.25rem, 3vw, 2.5rem); padding: clamp(2rem, 5vw, 3rem) max(1.25rem, calc((100vw - 72rem) / 2)) clamp(3rem, 6vw, 5rem); width: max-content; }
+  .scene {
     position: relative;
-    display: grid; align-content: center; gap: .7rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background: linear-gradient(150deg, rgba(111, 224, 210, .28), rgba(255, 158, 138, .22));
-    border-right: 1px solid var(--glass-line);
+    flex: none;
+    width: min(64rem, 78vw);
+    height: min(36rem, 68svh);
+    min-height: 26rem;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 1fr auto;
   }
-  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-  .mini-field { height: 2.6rem; border-radius: 14px; background: rgba(255, 246, 240, .16); border: 1px solid var(--glass-line); }
-  .mini-btn { justify-self: start; padding: .65rem 1.3rem; border-radius: 999px; background: linear-gradient(120deg, #FFE0A8, var(--sun) 40%, var(--peach)); color: var(--night); font-weight: 600; font-size: .9375rem; }
-  .mini-mail {
-    justify-self: end;
-    max-width: 15rem;
-    margin-top: .5rem;
-    padding: .8rem 1rem;
-    border-radius: 18px;
-    background: rgba(255, 246, 240, .92);
-    color: var(--night);
-    font-size: .9375rem; line-height: 1.35;
-    box-shadow: 0 14px 30px rgba(20, 14, 40, .25);
+  .scene-art { position: relative; overflow: hidden; }
+  .scene-num {
+    position: absolute; right: 1.5rem; top: .5rem;
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(5rem, 12vw, 10rem); line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(255, 246, 240, .35);
   }
-  .mini-mail b { display: block; font-family: var(--display); }
-  .project-body { display: flex; flex-direction: column; padding: clamp(1.5rem, 4vw, 3rem); }
-  .project-meta { display: flex; align-items: center; gap: .6rem; font-size: .9375rem; color: var(--cloud-faint); }
-  .done { padding: .2rem .7rem; border-radius: 999px; background: rgba(123, 211, 137, .2); border: 1px solid rgba(123, 211, 137, .6); color: #BFF2C7; font-weight: 600; font-size: .8125rem; }
-  .project-body .h3 { margin-top: 1rem; }
-  .project-body p { margin: .9rem 0 0; color: var(--cloud-soft); }
-  .go { margin-top: auto; padding-top: 1.5rem; font-weight: 600; color: var(--sun); }
-  .project:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+  .scene-tag { position: absolute; left: 1.5rem; top: 1.4rem; display: flex; gap: .5rem; align-items: center; font-weight: 600; font-size: .9375rem; }
+  .pill { padding: .25rem .75rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; }
+  .pill.live { background: rgba(123, 211, 137, .22); border: 1px solid rgba(123, 211, 137, .6); color: #C4F5CC; }
+  .pill.soon { background: rgba(111, 224, 210, .16); border: 1px dashed rgba(111, 224, 210, .7); color: #BDF3EC; }
 
-  .next {
-    display: flex; align-items: center; gap: 1.5rem;
-    margin-top: 1.25rem;
-    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+  /* Caption bar: subtitle style */
+  .caption { padding: 1.25rem 1.5rem 1.5rem; background: linear-gradient(180deg, rgba(14, 11, 34, 0), rgba(14, 11, 34, .55) 30%); }
+  .caption h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.05; letter-spacing: -.02em; }
+  .cap-line { margin: .6rem 0 0; max-width: 46rem; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.45; }
+  .cap-line .w { opacity: .18; transition: none; }
+  .no-anim .cap-line .w { opacity: 1; }
+  .caption-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .9rem; }
+  .caption-foot .chips { margin: 0; }
+  .caption-foot a { font-weight: 600; color: var(--sun); text-underline-offset: 4px; }
+
+  /* Scene 1: the join form sends an email */
+  .s1 .mock { position: absolute; left: 8%; top: 22%; width: min(22rem, 44%); display: grid; gap: .6rem; padding: 1.1rem; border-radius: 20px; background: rgba(255, 246, 240, .1); border: 1px solid var(--glass-line); }
+  .mock-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .mock-field { height: 2.3rem; border-radius: 12px; background: rgba(255, 246, 240, .14); border: 1px solid var(--glass-line); position: relative; overflow: hidden; }
+  .mock-field i { position: absolute; left: .7rem; top: 50%; height: 2px; width: 0; margin-top: -1px; background: var(--cloud); border-radius: 2px; }
+  .mock-btn { justify-self: start; padding: .55rem 1.1rem; border-radius: 999px; background: linear-gradient(120deg, #FFE0A8, var(--sun) 40%, var(--peach)); color: var(--night); font-weight: 600; font-size: .875rem; }
+  .s1 .envelope { position: absolute; left: 30%; top: 55%; width: 3.2rem; }
+  .s1 .inbox { position: absolute; right: 10%; top: 30%; width: min(16rem, 34%); padding: .9rem 1rem; border-radius: 18px; background: rgba(255, 246, 240, .94); color: var(--night); font-size: .9375rem; line-height: 1.35; box-shadow: 0 16px 34px rgba(20, 14, 40, .3); }
+  .s1 .inbox b { display: block; font-family: var(--display); }
+
+  /* Scene 2: this site, a tiny window that goes from sunset to night */
+  .s2 .mini-site { position: absolute; left: 50%; top: 52%; width: min(30rem, 62%); aspect-ratio: 16 / 10; transform: translate(-50%, -50%); border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: 0 24px 60px rgba(20, 14, 40, .45); }
+  .mini-img { position: absolute; inset: 0; background: url("/assets/img/island-900.webp") center / cover; }
+  .mini-night { position: absolute; inset: 0; background: linear-gradient(#0F0D26, rgba(40, 30, 80, .85)); opacity: 0; }
+  .mini-bar { position: absolute; left: 50%; top: 8%; width: 46%; height: 9%; transform: translateX(-50%); border-radius: 999px; background: rgba(28, 25, 56, .55); border: 1px solid var(--glass-line); }
+  .mini-name { position: absolute; left: 7%; bottom: 12%; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.6rem); line-height: 1; }
+  .mini-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; }
+
+  /* Scene 3: the next island forming out of sparks */
+  .s3 .forming { position: absolute; left: 50%; top: 50%; width: min(18rem, 40%); transform: translate(-50%, -50%); color: rgba(111, 224, 210, .9); }
+  .spark { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--lagoon); box-shadow: 0 0 12px var(--lagoon); }
+
+  /* Kinetic words band */
+  .band { padding: clamp(4rem, 9vw, 7rem) 0; overflow: hidden; }
+  .band-row { display: flex; gap: 3rem; width: max-content; font-family: var(--display); font-weight: 700; font-size: clamp(3.5rem, 10vw, 8rem); line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
+  .band-row span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 246, 240, .7); }
+  .band-row span:nth-child(even) { color: var(--sun); text-shadow: 0 0 40px rgba(255, 194, 122, .35); }
+  .band-row.r2 span:nth-child(even) { color: var(--lagoon); text-shadow: 0 0 40px rgba(111, 224, 210, .35); }
+
+  @media (max-width: 52rem) {
+    .reel-track { flex-direction: column; width: auto; padding-inline: 1.25rem; }
+    .scene { width: 100%; height: auto; min-height: 0; }
+    .scene-art { height: 15rem; }
+    .s1 .mock { left: 5%; width: 55%; top: 26%; }
+    .s1 .inbox { right: 4%; width: 40%; font-size: .8125rem; }
   }
-  .next-isle { flex: none; width: 4.5rem; }
-  .next p { margin: .35rem 0 0; color: var(--cloud-soft); }
 
   /* Goal */
   .goal { text-align: center; }
@@ -101,13 +126,11 @@
   .join-card .lede { margin-inline: auto; }
   .join-card .btn { margin-top: 2rem; }
 
-  @media (max-width: 52rem) {
-    .project { grid-template-columns: 1fr; }
-    .project-art { border-right: 0; border-bottom: 1px solid var(--glass-line); }
-  }
+  .no-anim .reel-track { flex-direction: column; width: auto; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .no-anim .scene { width: 100%; }
   @media (prefers-reduced-motion: reduce) {
     .scroll-hint i::after { animation: none; }
-    .project { transition: none; }
+    .band-row { flex-wrap: wrap; width: auto; padding-inline: 1.25rem; font-size: clamp(2.5rem, 8vw, 5rem); gap: 0 1.5rem; }
   }
 </style>
 </head>
@@ -136,43 +159,73 @@
     </div>
   </section>
 
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <div class="projects-head">
-        <p class="label">Projects</p>
-        <h2 class="h2" id="projects-title" data-split>Little islands I've built.</h2>
-        <p class="lede" data-reveal>Each project is its own small world. Here's the first one, and what's coming next.</p>
-      </div>
+  <section class="reel" id="projects" aria-labelledby="projects-title">
+    <div class="wrap reel-head">
+      <p class="label">Projects</p>
+      <h2 class="h2" id="projects-title" data-split>Little islands I've built.</h2>
+      <p class="lede" data-reveal>Keep scrolling. Each project floats by with its story.</p>
+    </div>
+    <div class="reel-viewport">
+      <div class="reel-track" id="track">
 
-      <a class="project glass" href="/join/" data-reveal>
-        <div class="project-art" aria-hidden="true">
-          <div class="mini-row"><div class="mini-field"></div><div class="mini-field"></div></div>
-          <div class="mini-field"></div>
-          <div class="mini-btn">Join me</div>
-          <div class="mini-mail" data-float><b>Thank you for joining!</b>This email came from the first API I built.</div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta"><span>Project 01</span><span class="done">Live</span></div>
-          <h3 class="h3">Join me: my first API</h3>
-          <p>Type your name and email, click Join me, and a thank-you lands in your inbox. Behind the button: my own API, a robot check, and subscribe and unsubscribe links that really work.</p>
-          <ul class="chips" aria-label="Built with"><li>Resend</li><li>reCAPTCHA</li><li>Vercel</li></ul>
-          <span class="go">Try it</span>
-        </div>
-      </a>
+        <article class="scene glass s1" aria-labelledby="p1-title">
+          <div class="scene-art" aria-hidden="true">
+            <span class="scene-num">01</span>
+            <div class="scene-tag"><span class="pill live">Live</span></div>
+            <div class="mock">
+              <div class="mock-row"><div class="mock-field"><i></i></div><div class="mock-field"><i></i></div></div>
+              <div class="mock-field"><i></i></div>
+              <div class="mock-btn">Join me</div>
+            </div>
+            <svg class="envelope" viewBox="0 0 52 38"><rect x="1" y="1" width="50" height="36" rx="6" fill="#FFF6F0"/><path d="M3 4l23 18L49 4" fill="none" stroke="#FF9E8A" stroke-width="3" stroke-linejoin="round"/></svg>
+            <div class="inbox"><b>Thank you for joining!</b>Sent by the first API I ever built.</div>
+          </div>
+          <div class="caption">
+            <h3 id="p1-title">Join me: my first API</h3>
+            <p class="cap-line">You type your name and email and click Join me. My API checks you're not a robot, adds you to my list, and a thank-you email lands in your inbox.</p>
+            <div class="caption-foot"><ul class="chips" aria-label="Built with"><li>Resend</li><li>reCAPTCHA</li><li>Vercel</li></ul><a href="/join/">Try it</a></div>
+          </div>
+        </article>
 
-      <div class="next glass" data-reveal>
-        <svg class="next-isle" viewBox="0 0 72 56" aria-hidden="true" data-float>
-          <path d="M8 22h56l-8 14-10 6-6 12-6-10-10-4z" fill="#3B2F63" opacity=".85"/>
-          <path d="M6 22c4-5 14-7 30-7s26 2 30 7z" fill="#7BD389"/>
-          <path d="M36 16c0-6 2-10 5-13M41 3c-4 0-8 2-10 5M41 3c4 0 7 2 9 5M41 3c-1 3-1 6 1 8" fill="none" stroke="#7BD389" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M50 24v14" stroke="#6FE0D2" stroke-width="2" stroke-linecap="round" opacity=".9"/>
-        </svg>
-        <div>
-          <h3 class="h3">The next island is forming</h3>
-          <p>I'm working on it. Join my list and you'll hear about it first.</p>
-        </div>
+        <article class="scene glass s2" aria-labelledby="p2-title">
+          <div class="scene-art" aria-hidden="true">
+            <span class="scene-num">02</span>
+            <div class="scene-tag"><span class="pill live">Live</span><span>You're on it</span></div>
+            <div class="mini-site">
+              <div class="mini-img"></div>
+              <div class="mini-night"></div>
+              <span class="mini-star" style="left:20%;top:22%"></span><span class="mini-star" style="left:64%;top:16%"></span><span class="mini-star" style="left:80%;top:34%"></span><span class="mini-star" style="left:40%;top:30%"></span><span class="mini-star" style="left:12%;top:40%"></span>
+              <div class="mini-bar"></div>
+              <div class="mini-name">Armin</div>
+            </div>
+          </div>
+          <div class="caption">
+            <h3 id="p2-title">This website</h3>
+            <p class="cap-line">A floating island above the clouds. As you scroll, the sunset turns to night, stars come out and fireflies wake up. Every animation is written in code.</p>
+            <div class="caption-foot"><ul class="chips" aria-label="Built with"><li>GSAP</li><li>HTML and CSS</li><li>AI art</li></ul><a href="/about/">How I got here</a></div>
+          </div>
+        </article>
+
+        <article class="scene glass s3" aria-labelledby="p3-title">
+          <div class="scene-art" aria-hidden="true">
+            <span class="scene-num">03</span>
+            <div class="scene-tag"><span class="pill soon">Forming</span></div>
+            <svg class="forming" viewBox="0 0 120 110"><path d="M8 40h104l-14 22-14 8-8 26-10 14-8-18-12-8-16-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M4 40c10-9 30-12 56-12s46 3 56 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/></svg>
+          </div>
+          <div class="caption">
+            <h3 id="p3-title">The next island</h3>
+            <p class="cap-line">Something new is taking shape, and it's going to use AI. Join my list and you'll be the first to see it land.</p>
+            <div class="caption-foot"><a href="/join/">Join my list</a></div>
+          </div>
+        </article>
+
       </div>
     </div>
+  </section>
+
+  <section class="band" aria-label="Build, learn, ship, repeat">
+    <div class="band-row r1" aria-hidden="true"><span>Build</span><span>Learn</span><span>Ship</span><span>Repeat</span><span>Build</span><span>Learn</span><span>Ship</span><span>Repeat</span></div>
+    <div class="band-row r2" aria-hidden="true"><span>Dream</span><span>Create</span><span>Grow</span><span>Float</span><span>Dream</span><span>Create</span><span>Grow</span><span>Float</span></div>
   </section>
 
   <section class="section goal" aria-labelledby="goal-title">
@@ -204,7 +257,7 @@
 <script src="/assets/island.js"></script>
 <script>
 (function () {
-  if (!window.Island || Island.calm || !window.gsap) return;
+  if (!window.Island || Island.calm || !window.gsap) { document.documentElement.classList.add('no-anim'); return; }
   // Opening moment: the camera settles on the island, then the name drifts up out of the clouds.
   gsap.timeline({ delay: 0.1 })
     .from('.sky', { scale: 1.15, duration: 2.6, ease: 'power2.out', clearProps: 'transform' }, 0)
@@ -213,6 +266,67 @@
     .from('#tagline', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out' }, 1.3)
     .from('#actions', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.5)
     .from('#hint', { opacity: 0, duration: 0.8 }, 1.9);
+
+  if (!window.ScrollTrigger || !window.SplitText) { document.documentElement.classList.add('no-anim'); return; }
+
+  // Split each caption into words; they light up like subtitles.
+  var scenes = gsap.utils.toArray('.scene');
+  scenes.forEach(function (sc) { new SplitText(sc.querySelector('.cap-line'), { type: 'words', wordsClass: 'w' }); });
+
+  // Each scene's own little animation, built once and played as the scene arrives.
+  function sceneTimeline(sc, i) {
+    var tl = gsap.timeline({ paused: true });
+    tl.to(sc.querySelectorAll('.cap-line .w'), { opacity: 1, stagger: 0.06, duration: 0.25, ease: 'none' }, 0.2)
+      .from(sc.querySelector('.caption h3'), { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0)
+      .from(sc.querySelector('.scene-num'), { xPercent: 30, opacity: 0, duration: 1, ease: 'power3.out' }, 0);
+    if (i === 0) {
+      tl.to(sc.querySelectorAll('.mock-field i'), { width: '55%', duration: 0.5, stagger: 0.25, ease: 'power1.inOut' }, 0.2)
+        .to(sc.querySelector('.mock-btn'), { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 }, 1.1)
+        .fromTo(sc.querySelector('.envelope'), { x: 0, y: 0, opacity: 0, rotate: -10 }, { keyframes: [{ opacity: 1, duration: 0.15 }, { x: '14vw', y: '-9vh', rotate: 8, duration: 0.9, ease: 'power1.inOut' }, { opacity: 0, scale: 0.6, duration: 0.25 }] }, 1.3)
+        .from(sc.querySelector('.inbox'), { y: 30, opacity: 0, scale: 0.9, duration: 0.6, ease: 'back.out(1.6)' }, 2.3);
+    } else if (i === 1) {
+      tl.to(sc.querySelector('.mini-night'), { opacity: 0.85, duration: 1.4, ease: 'sine.inOut' }, 0.6)
+        .to(sc.querySelectorAll('.mini-star'), { opacity: 1, stagger: 0.12, duration: 0.3 }, 1.2)
+        .from(sc.querySelector('.mini-site'), { rotateX: 25, rotateY: -18, scale: 0.85, duration: 1.2, ease: 'power3.out', transformPerspective: 900 }, 0);
+    } else {
+      var art = sc.querySelector('.scene-art');
+      for (var k = 0; k < 18; k++) {
+        var sp = document.createElement('span'); sp.className = 'spark'; art.appendChild(sp);
+        var ang = Math.random() * 6.28, dist = 140 + Math.random() * 160;
+        tl.fromTo(sp, { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, opacity: 0 }, { x: (Math.random() - 0.5) * 120, y: (Math.random() - 0.3) * 60, opacity: 1, duration: 1.2, ease: 'power2.inOut' }, 0.1 + k * 0.04)
+          .to(sp, { opacity: 0, duration: 0.5 }, 1.6 + k * 0.02);
+      }
+      tl.from(sc.querySelector('.forming'), { opacity: 0, scale: 0.6, duration: 1, ease: 'back.out(1.4)' }, 1.4);
+      gsap.to(sc.querySelector('.forming'), { strokeDashoffset: 0, y: -8, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    }
+    return tl;
+  }
+  var tls = scenes.map(sceneTimeline);
+
+  var track = document.getElementById('track');
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 52.01rem)', function () {
+    // Wide screens: pin the reel and slide the scenes sideways as you scroll.
+    var dist = function () { return track.scrollWidth - window.innerWidth; };
+    var slide = gsap.to(track, {
+      x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: '.reel-viewport', start: 'center center', end: function () { return '+=' + dist(); }, pin: true, anticipatePin: 1, scrub: 0.8, invalidateOnRefresh: true }
+    });
+    ScrollTrigger.create({ trigger: '.reel-viewport', start: 'top 65%', once: true, onEnter: function () { tls[0].play(); } });
+    scenes.forEach(function (sc, i) {
+      if (i > 0) ScrollTrigger.create({ trigger: sc, containerAnimation: slide, start: 'left 70%', onEnter: function () { tls[i].play(); } });
+      gsap.fromTo(sc, { rotate: 2, scale: 0.94 }, { rotate: -2, scale: 1, ease: 'none', scrollTrigger: { trigger: sc, containerAnimation: slide, start: 'left right', end: 'center center', scrub: true } });
+    });
+  });
+  mm.add('(max-width: 52rem)', function () {
+    scenes.forEach(function (sc, i) {
+      ScrollTrigger.create({ trigger: sc, start: 'top 70%', once: true, onEnter: function () { tls[i].play(); } });
+    });
+  });
+
+  // Words band: two rows sliding in opposite directions with the scroll.
+  gsap.fromTo('.band-row.r1', { xPercent: 0 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+  gsap.fromTo('.band-row.r2', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
 })();
 </script>
 </body>

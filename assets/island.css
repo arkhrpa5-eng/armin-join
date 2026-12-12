@@ -74,6 +74,13 @@ a { color: inherit; }
 }
 @keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.08); } }
 
+/* Distant floating islands (silhouettes) and fireflies */
+.isle { position: absolute; color: rgba(42, 30, 70, .55); filter: blur(.6px); }
+.isle.i1 { width: 7vw; min-width: 56px; left: 6%; top: 58%; }
+.isle.i2 { width: 4.5vw; min-width: 40px; right: 9%; top: 72%; opacity: .7; }
+.isle.i3 { width: 3vw; min-width: 30px; left: 30%; top: 88%; opacity: .55; }
+.sky-flies { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 /* Drifting cloud wisps in front of the picture */
 .wisp {
   position: absolute;
@@ -131,6 +138,8 @@ main, .top, .foot { position: relative; z-index: 2; }
   box-shadow: 0 10px 40px rgba(20, 14, 40, .25);
   transition: background-color .4s;
 }
+.top-inner { position: relative; overflow: hidden; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--sun), var(--peach), var(--lagoon)); transform: scaleX(0); transform-origin: left; }
 .top.scrolled .top-inner { background: var(--glass-strong); }
 .brand { display: flex; align-items: center; gap: .55rem; font-family: var(--display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .brand-dot { width: .7rem; height: .7rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE3B8, var(--sun) 55%, var(--peach)); box-shadow: 0 0 14px var(--sun); }
@@ -255,6 +264,6 @@ main, .top, .foot { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wisp, .bird, .bird svg, .sky-glow { animation: none; }
-  .bird { display: none; }
+  .bird, .isle, .progress { display: none; }
   .btn, .toast { transition: none; }
 }
